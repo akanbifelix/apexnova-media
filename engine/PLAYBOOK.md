@@ -4,7 +4,7 @@ Goal: keep Felix's Instagram (@apexnova_felix) posting 2 times a day with no hum
 Buffer limit is 10 scheduled posts. Slots (Africa/Lagos, +01:00): carousel 12:00, Reel 19:00.
 
 ## Engines (this folder)
-- edcar.py: light editorial carousel. `python3 edcar.py specs/NAME.json OUTDIR` makes slug-1..N.jpg (1080x1350). Spec keys: slug, kicker, title (lines), hl (one title line to highlight), sub, key, cta (html, wrap highlight in <em>), tips[{title,why,bad,good}], optional badlab/goodlab.
+- edcar.py: DARK carousel (midnight teal, yellow accents, chat bubble cards, matches the Reel style). Felix dislikes light or white backgrounds, never use them. `python3 edcar.py specs/NAME.json OUTDIR` makes slug-1..N.jpg (1080x1350). Spec keys: slug, kicker, title (lines), hl (one title line to highlight), sub, key, cta (html, wrap highlight in <em>), tips[{title,why,bad,good}], optional badlab/goodlab.
 - chatreel.py: POV chat Reel, about 19s with sound. `python3 chatreel.py specs/reel_NAME.json OUT.mp4`. Spec keys: slug, photo (assets/p1..p5_cut.png, one photo of Felix per Reel), key, title (2 lines), hl (words to highlight), chat[{who:them|me,t,pause}], fix (3 items), cta [[lines],[highlight words]].
 - Needs: Chrome at /usr/bin/google-chrome, playwright, Pillow, numpy, ffmpeg, Inter fonts in /usr/share/fonts/opentype/inter.
 - Media is hosted by pushing to this repo, public URL: https://raw.githubusercontent.com/akanbifelix/apexnova-media/main/<path> (check HTTP 200 with curl).
@@ -12,7 +12,7 @@ Buffer limit is 10 scheduled posts. Slots (Africa/Lagos, +01:00): carousel 12:00
 ## Each run
 1. Buffer: org 6ada58b658f0b1ef2d60a921, Instagram channel 6af1a18262b70b94b0cdea4e. list_posts status scheduled+sending, sorted by dueAt.
 2. If 9 or 10 are scheduled, stop. Otherwise fill every missing day up to 10 posts, starting the day after the last scheduled post (never in the past).
-3. For each missing day make ONE new carousel (12:00) and ONE new Reel (19:00) with NEW topics. Never reuse a topic already in carousels/ or reels/ or specs/. Spare ready topic: specs/tiny.json (key TEN).
+3. For each missing day make ONE new carousel (12:00) and ONE new Reel (19:00) with NEW topics. Never reuse a topic already in carousels/ or reels/ or specs/. Spare ready topic: specs/tiny.json (key TEN, slug d-ten, already rendered style).
 4. New topics: write new spec JSON files. Rotate styles every few weeks (new colours, new layout) so the feed does not feel the same. Keep Midnight Volt brand colours (#001820, #7185a9, #eef3f6, #e7fd2e) unless restyling.
 5. Reshuffle: the first image of the first new post must differ from the first image of the previous set. Reels use a different cutout photo each time, one Felix photo per Reel, never on carousel slides.
 6. Look at the rendered slides and 3 frames of each Reel before posting. Fix any overlap or cut off text.
