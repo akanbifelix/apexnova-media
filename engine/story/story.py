@@ -34,7 +34,69 @@ C={
 }
 cid=sys.argv[1]; OUT=sys.argv[2]; PREV=[float(x) for x in sys.argv[3:]]
 SP=dict(C[cid]); SP['id']=cid
-n=len(SP['pivot']); PIV=0.55*n+0.7; T_PIV=7.0; T_BIZ=T_PIV+PIV; T_CTA=T_BIZ+5.6; DUR=T_CTA+5.8; NF=int(DUR*FPS)
+# ---------- voiceover (Kokoro neural TTS) ----------
+import re
+from kokoro_onnx import Kokoro
+from scipy.signal import resample_poly
+KOK=Kokoro('/home/claude/tts/kokoro.onnx','/home/claude/tts/voices.bin'); VOICE=os.environ.get('VOICE','am_michael')
+def say(text,speed=1.05):
+    a,sr=KOK.create(text,voice=VOICE,speed=speed,lang='en-us'); a=np.asarray(a,np.float32)
+    # trim silence at both ends
+    m=np.abs(a)>0.02; 
+    if m.any(): i=np.argmax(m); j=len(a)-np.argmax(m[::-1]); a=a[max(0,i-300):j+600]
+    return a,sr
+def clean(x): return re.sub(r'<br>',' ',re.sub(r'<[^>]+>','',x))
+def fit(frags,maxd,gap=0.1,speed=1.05):
+    """speak fragments one after another; speed up until total <= maxd. returns (clips, starts offsets, total, sr)"""
+    sp=speed
+    while True:
+        clips=[say(f,sp) for f in frags]; sr=clips[0][1]
+        tot=sum(len(c[0])/sr for c in clips)+gap*(len(clips)-1)
+        if tot<=maxd or sp>=1.4: break
+        sp=min(1.4,sp*max(1.04,tot/maxd*0.98))
+    offs=[];t=0
+    for c in clips: offs.append(t); t+=len(c[0])/sr+gap
+    return clips,offs,tot,sr
+VO=[]  # (start_time, mono 24k array)
+sr_v=24000
+# story: retime captions to speech
+frags=[clean(c[2]) for c in SP['caps']]
+clips,offs,tot,sr=fit(frags,6.4)
+t0=0.35
+caps=[]
+for i,c in enumerate(SP['caps']):
+    st=t0+offs[i]; en=(t0+offs[i+1]) if i+1<len(offs) else 7.0
+    caps.append([max(0.05,st-0.05),en,c[2]]); VO.append((st,clips[i][0]))
+SP['caps']=caps
+# pivot: one sentence, chunk times from prefix lengths
+PS={'push':"what really loses you customers is a confusing site.",'battery':"what really loses you customers is a slow website.",'street':"if google can't find you, customers can't either.",'night':"your website should work while you sleep.",'shop':"your website is your shop front. make it look open."}[cid]
+pw=PS.split(); pv=SP['pivot']
+full,sr=say(PS,1.0); fd=len(full)/sr
+# map each chunk to a word count by walking the sentence words
+def norm(w): return re.sub(r"[^a-z']","",w.lower())
+toks=[norm(w) for w in pw]; ends=[]; k=0
+for ch in pv:
+    k+=len(ch.split())
+    ends.append(min(k,len(pw)))
+ptimes=[0.0]
+for e in ends[:-1]:
+    pre,_=say(' '.join(pw[:e]),1.0); ptimes.append(min(fd*0.97,len(pre)/sr))
+# keep chunks readable: minimum 0.42s apart
+for i in range(1,len(ptimes)): ptimes[i]=max(ptimes[i],ptimes[i-1]+0.42)
+PIV_START=0.15
+ptimes=[p+PIV_START for p in ptimes]
+SP['ptimes']=ptimes
+PIV=max(ptimes[-1]+0.55,PIV_START+fd+0.25)+0.45
+pivot_audio=(PIV_START,full)
+T_PIV=7.0; T_BIZ=T_PIV+PIV
+# biz captions + voice
+b1=clean(SP['bcaps'][0][2]); b2=clean(SP['bcaps'][1][2])
+c1,_,d1,_=fit([b1],2.4); c2,_,d2,_=fit([b2],2.6)
+BV=[(0.3,c1[0][0]),(2.85,c2[0][0])]
+ctext="Want to see yours? Comment DEMO, and I'll build you a free homepage demo."
+cc,_,dc,_=fit([ctext],4.6,speed=1.0)
+CV=(0.45,cc[0][0])
+T_CTA=T_BIZ+5.6; DUR=T_CTA+5.8; NF=int(DUR*FPS); n=len(SP['pivot'])
 # sticker
 def sticker(path,hgt=900,stroke=16):
     im=Image.open(path).convert('RGBA'); im=im.crop(im.getbbox()); r=hgt/im.height; im=im.resize((int(im.width*r),hgt),Image.LANCZOS)
@@ -88,15 +150,23 @@ def audio(path):
         elif kind=='tick': add(tone(700,500,0.07,40),t0,0.3)
         elif kind=='hit': add(tone(90,40,0.5,8),t0,0.8); add(noise(0.3,12),t0,0.2)
     for k,t0 in SP['sfx']: sfx(k,t0)
-    for i in range(n): sfx('tick',T_PIV+0.55*i)
-    sfx('hit',T_PIV+0.55*(n-1))
+    for i in range(n): sfx('tick',T_PIV+ptimes[i])
+    sfx('hit',T_PIV+ptimes[-1])
     sfx('whoosh',T_BIZ+2.6); sfx('fail',T_BIZ+2.2)
     for t0 in (3.4,3.9,4.4): sfx('ding',T_BIZ+t0)
     sfx('hit',T_CTA+0.3)
     for i in range(4): sfx('tick',T_CTA+1.5+0.28*i)
     sfx('pop',T_CTA+2.4); sfx('ding',T_CTA+3.15)
+    out*=0.5
+    def addv(a,t0,g=1.0):
+        a=resample_poly(a,147,80).astype(np.float32); a=a/max(1e-6,np.abs(a).max())*0.85
+        i0=int(t0*sr); a=a[:max(0,len(out)-i0)]; out[i0:i0+len(a)]+=a*g
+    for st,a in VO: addv(a,st)
+    addv(pivot_audio[1],T_PIV+pivot_audio[0])
+    for st,a in BV: addv(a,T_BIZ+st)
+    addv(CV[1],T_CTA+CV[0])
     out=out[:int(DUR*sr)]; fade=np.clip((DUR-np.arange(len(out))/sr)/0.6,0,1); out*=fade
-    out=np.tanh(out*1.6)*0.9
+    out=np.tanh(out*1.5)*0.92
     wf=wave.open(path,'wb'); wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr); wf.writeframes((out*32767).astype(np.int16).tobytes()); wf.close()
 # ---------- render ----------
 with sync_playwright() as pw:

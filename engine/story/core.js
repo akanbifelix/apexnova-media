@@ -81,8 +81,7 @@ function capAt(list,t){
 const _cv=document.createElement('canvas').getContext('2d');
 function tw(str,size){_cv.font=size+'px Anton';return _cv.measureText(str).width}
 function pivotScene(t){
-  const n=SP.pivot.length, per=0.55;
-  const i=Math.min(n-1,Math.floor(t/per)); const dt=t-i*per;
+  const n=SP.pivot.length; let i=0; for(let k=0;k<n;k++){if(t>=SP.ptimes[k])i=k;} const dt=t-SP.ptimes[i];
   const word=SP.pivot[i]; const hl=SP.hl.includes(i);
   const size=Math.min(300,100*900/tw(word,100));const wpx=tw(word,size);
   const sc=lerp(1.3,1,eo(dt/0.18)); const rot=(i%2?1:-1)*lerp(4,0,eo(dt/0.2));
