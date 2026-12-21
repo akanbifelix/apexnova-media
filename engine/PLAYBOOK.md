@@ -26,3 +26,7 @@ Buffer limit is 10 scheduled posts. Slots (Africa/Lagos, +01:00): carousel 12:00
 - No dashes in captions or slide text. Keep wording simple. No fake client stories or stats.
 - Do not target a specific location in SEO or captions.
 - Felix gave blanket permission for Instagram content. Do not ask, just do it.
+
+## VOICEOVER (required on every story Reel)
+Felix wants Reels that TALK. story.py now speaks every Reel with Kokoro neural TTS (voice am_michael): story captions, the pivot sentence, the biz line and the CTA line, all timed to the on-screen words.
+Setup in a fresh session: `pip install kokoro-onnx soundfile --break-system-packages`, then download kokoro-v1.0.int8.onnx and voices-v1.0.bin from https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/ into /home/claude/tts/ as kokoro.onnx and voices.bin. For a new concept, add a pivot sentence to the PS dict in story.py whose words match the pivot chunks in order. Name new files reels/v-<concept>.mp4. Never publish a silent Reel.
