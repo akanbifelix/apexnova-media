@@ -63,7 +63,7 @@ def main(spec, out):
         b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--allow-file-access-from-files', '--no-sandbox'])
         pg = b.new_page(viewport={'width': 1080, 'height': 1350})
         for i, h in enumerate(pages, 1):
-            pg.set_content(f'<!doctype html><meta charset=utf-8><style>{CSS}</style>{h}'); pg.wait_for_timeout(250)
+            pg.set_content(f'<!doctype html><meta charset=utf-8><style>{CSS}{sp.get('css','')}</style>{h}'); pg.wait_for_timeout(250)
             pg.screenshot(path=f'{out}/{sp["slug"]}-{i}.jpg', type='jpeg', quality=92)
         b.close()
 if __name__ == '__main__': main(sys.argv[1], sys.argv[2])

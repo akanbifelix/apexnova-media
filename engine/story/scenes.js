@@ -204,3 +204,41 @@ SC.shop=(t)=>{
   s+=brandBar();
   return s;
 };
+
+// ---------- F: queue with no signs ----------
+SC.queue=(t)=>{
+  let s=defsBase()+rect(0,0,W,H,'url(#night)');
+  for(let k=0;k<20;k++)s+=`<circle cx="${(k*173)%1080}" cy="${(k*97)%380+30}" r="${1+k%3}" fill="#fff" opacity=".35"/>`;
+  s+=rect(0,1383,W,540,'#05161d')+rect(0,1383,W,12,'#12394a');
+  // counter at the far right with a dark window
+  s+=rect(760,760,300,623,'#0e2c38',14,'stroke="#1d4b5d" stroke-width="5"')+rect(790,800,240,170,'#0a1a20',10)+rect(760,1000,300,20,'#2a5a6d',6);
+  s+=txt(910,920,'?',130,'#2a5a6d','Anton');
+  // blank hanging signs (no words)
+  const sway=(ph)=>Math.sin(t*2+ph)*3;
+  [[190,0],[470,1.3],[750,2.4]].forEach(([x,ph])=>{
+    s+=`<g transform="translate(${x},430) rotate(${sway(ph)} 0 -110)"><line x1="-60" y1="-110" x2="-40" y2="0" stroke="#777" stroke-width="4"/><line x1="60" y1="-110" x2="40" y2="0" stroke="#777" stroke-width="4"/>${rect(-100,0,200,100,'#1b2f38',14,'stroke="#3d6070" stroke-width="5" stroke-dasharray="14 10"')}${txt(0,66,'?',64,'#3d6070','Anton')}</g>`;
+  });
+  // queue people facing right
+  const shuf=(ph)=>Math.sin(t*3+ph)*4;
+  const qp=(x,col,ph)=>`<g transform="translate(${x},${1058+shuf(ph)})"><circle cy="-30" r="42" fill="${col}"/><rect x="-52" y="12" width="104" height="330" rx="46" fill="${col}"/></g>`;
+  s+=qp(640,'#5b2f12',0)+qp(800,'#43220d',2)+qp(960,'#2e3d57',4);
+  // question marks above queue
+  const qm=seg(t,2.6,3.0)*(1-seg(t,6.2,6.6));
+  if(qm>0)[[640,0],[800,0.4],[960,0.8]].forEach(([x,d])=>{const p=eb(seg(t,2.6+d*0.3,3.0+d*0.3));s+=`<g transform="translate(${x},${700-Math.sin(t*4+d)*8}) scale(${p})">${txt(0,0,'?',90,VOLT,'Anton')}</g>`});
+  // Ada: arrives, looks around, shrugs, leaves
+  const arrive=eo(seg(t,0,1.3)), leave=seg(t,5.0,6.8);
+  let x=lerp(-160,330,arrive), f=1;
+  if(t>=4.9){f=-1;x=lerp(330,-260,leave)}
+  const moving=(t<1.3)||(t>=5.0);
+  const wl=moving?walk(t,14,30):{lA:0,lB:0,aA:0,aB:0,bob:0};
+  let eyes='open',mouth='smile',brow=0,look=0.8,eye=Math.sin(t*5)*0.8,tilt=0,aA=wl.aA,aB=wl.aB,sweat=0;
+  if(t>=1.4&&t<4.9){eyes='wide';mouth='o';brow=-0.7;look=0.6+Math.sin(t*4)*0.6;tilt=Math.sin(t*4)*5}
+  if(t>=2.4&&t<4.2){const sh=eo(seg(t,2.4,2.8));aA=lerp(0,70,sh);aB=lerp(0,70,sh)}
+  if(t>=3.2&&t<4.9){eyes='squint';mouth='worry';brow=-0.8;sweat=seg(t,3.2,4.2)}
+  if(t>=4.9){eyes='squint';mouth='flat';brow=0.5;look=0.4;eye=0;tilt=0}
+  s+=groundShadow(x+30*f,1392,140);
+  s+=ada({x,y:1149+wl.bob*1.3,s:1.3,f,lA:wl.lA,lB:wl.lB,aA,aB,eyes,mouth,brow,look,eye,tilt,sweat,shadow:0});
+  if(t>=3.0&&t<4.8){const p=eb(seg(t,3.0,3.3));s+=`<g transform="translate(${x+150},${700}) scale(${p})"><ellipse cx="0" cy="0" rx="200" ry="72" fill="#fff"/><polygon points="-110,58 -70,58 -120,100" fill="#fff"/>${txt(0,16,'where do I go?',46,INK,'InterK')}</g>`}
+  s+=brandBar();
+  return s;
+};

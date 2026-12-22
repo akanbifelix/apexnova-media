@@ -1,0 +1,46 @@
+{
+ "slug": "f-reply",
+ "kicker": "LEAD TIPS",
+ "title": [
+  "THE FIRST",
+  "REPLY",
+  "WINS"
+ ],
+ "hl": "WINS",
+ "sub": "Good enquiries go cold when nobody answers.",
+ "key": "REPLY",
+ "css": ".win{right:auto;left:40px;transform:rotate(-6deg)}.cover .sub{left:auto;right:68px;text-align:right}.tip .big{left:auto;right:62px}",
+ "cta": "WANT A SIMPLE WAY TO <em>ANSWER</em> EVERY ENQUIRY?",
+ "tips": [
+  {
+   "title": "Reply fast",
+   "why": "A person who asks today is thinking about it today.",
+   "bad": "Reply after three days",
+   "good": "Reply within the hour if you can"
+  },
+  {
+   "title": "Save ready answers",
+   "why": "You answer the same questions again and again.",
+   "bad": "Typing everything from zero",
+   "good": "Saved replies for price, time and process"
+  },
+  {
+   "title": "Turn on alerts",
+   "why": "You cannot reply to what you do not see.",
+   "bad": "Check messages once a week",
+   "good": "Phone alerts for every new enquiry"
+  },
+  {
+   "title": "Ask one question back",
+   "why": "A question keeps the chat moving.",
+   "bad": "Thanks, we will get back to you",
+   "good": "What do you need help with first?"
+  },
+  {
+   "title": "Follow up once",
+   "why": "People get busy. That does not mean they said no.",
+   "bad": "Send nothing and hope",
+   "good": "One friendly message after two days"
+  }
+ ]
+}

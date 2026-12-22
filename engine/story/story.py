@@ -31,6 +31,11 @@ C={
    pivot=['YOUR','WEBSITE','IS YOUR','SHOP FRONT','MAKE IT','LOOK OPEN'],hl=[5],label='REMEMBER THIS',
    bcaps=[[0.2,2.6,"an outdated site<br>makes people bounce"],[2.8,5.6,'a modern site <b>earns trust</b>']],
    sfx=[('whoosh',0.2),('pop',1.5),('fail',2.3),('pop',3.1),('low',4.2)]),
+ 'queue':dict(photo='p4_cut.png',state='confusing',key='DEMO',
+   caps=[[0.3,2.8,'when a line has no signs,'],[2.8,4.6,"it's not actually the wait"],[4.6,7.0,'that makes you <b>walk away</b>']],
+   pivot=['WHAT','REALLY','LOSES YOU','CUSTOMERS','IS NO','CLEAR NEXT STEP'],hl=[5],
+   bcaps=[[0.2,2.6,"no clear next step?<br>they won't ask twice"],[2.8,5.6,'one clear <b>button</b> gets the call']],
+   sfx=[('whoosh',0.1),('pop',1.4),('low',2.6),('pop',3.1),('fail',5.0),('whoosh',5.2)]),
 }
 cid=sys.argv[1]; OUT=sys.argv[2]; PREV=[float(x) for x in sys.argv[3:]]
 SP=dict(C[cid]); SP['id']=cid
@@ -69,7 +74,7 @@ for i,c in enumerate(SP['caps']):
     caps.append([max(0.05,st-0.05),en,c[2]]); VO.append((st,clips[i][0]))
 SP['caps']=caps
 # pivot: one sentence, chunk times from prefix lengths
-PS={'push':"what really loses you customers is a confusing site.",'battery':"what really loses you customers is a slow website.",'street':"if google can't find you, customers can't either.",'night':"your website should work while you sleep.",'shop':"your website is your shop front. make it look open."}[cid]
+PS={'push':"what really loses you customers is a confusing site.",'battery':"what really loses you customers is a slow website.",'street':"if google can't find you, customers can't either.",'night':"your website should work while you sleep.",'shop':"your website is your shop front. make it look open.",'queue':"what really loses you customers is no clear next step."}[cid]
 pw=PS.split(); pv=SP['pivot']
 full,sr=say(PS,1.0); fd=len(full)/sr
 # map each chunk to a word count by walking the sentence words
