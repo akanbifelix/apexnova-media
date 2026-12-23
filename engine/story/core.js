@@ -192,15 +192,33 @@ function bizScene(t){
 }
 
 // ---------- CTA ----------
-function ctaScene(t){
-  let s=defsBase()+bgBrand();
+function ctaScene(t,v=0){
+  let s=defsBase()+(v===0?bgBrand():v===1?bgStripes():bgSpot());
   const pop=(a,d=0.35)=>eb(seg(t,a,a+d));
-  // kicker
+  if(v===0){
   const k=pop(0.15); s+=`<g transform="translate(540,200) scale(${k})">${rect(-250,-38,500,76,'#0000',38,`stroke="${VOLT}" stroke-width="4"`)}${txt(0,12,'FOR BUSINESS OWNERS',28,VOLT,'InterK','middle','letter-spacing="3"')}</g>`;
   const h1=pop(0.3), h2=pop(0.55,0.4);
   s+=`<g transform="translate(540,390) scale(${h1})">${txt(0,0,'FREE HOMEPAGE',170,FROST,'Anton')}</g>`;
   s+=`<g transform="translate(540,740) scale(${h2})"><rect x="-340" y="-290" width="680" height="330" rx="18" fill="${VOLT}"/>${txt(0,-10,'DEMO',330,INK,'Anton')}</g>`;
   s+=`<g opacity="${eo(seg(t,0.9,1.2))}">${txt(540,850,'A free preview of your new website.',38,FROST,'InterB')}${txt(540,900,'No payment. No catch.',38,PERI,'InterB')}</g>`;
+  } else if(v===1){
+  // ticket
+  const p=eb(seg(t,0.2,0.7));
+  s+=`<g transform="translate(540,560) rotate(${-5*p}) scale(${p})">`+
+     `<path d="M-440,-330 H440 V-60 A46,46 0 0 0 440,60 V330 H-440 V60 A46,46 0 0 0 -440,-60 Z" fill="${VOLT}"/>`+
+     `<line x1="-380" y1="150" x2="380" y2="150" stroke="${INK}" stroke-width="4" stroke-dasharray="16 14" opacity=".5"/>`+
+     txt(-380,-270,'ADMIT ONE',30,INK,'InterK','start','letter-spacing="8" opacity=".7"')+
+     txt(0,-30,'FREE',200,INK,'Anton')+txt(0,115,'HOMEPAGE DEMO',118,INK,'Anton')+
+     txt(0,235,'for your business',40,INK,'InterB','middle','opacity=".75"')+
+     txt(0,290,'no payment. no catch.',34,INK,'InterB','middle','opacity=".6"')+`</g>`;
+  } else {
+  // bubble
+  const k=pop(0.15), h1=pop(0.3,0.4), h2=pop(0.6,0.45);
+  s+=`<g transform="translate(70,190) scale(${k})" style="transform-origin:left">${rect(0,-34,420,68,VOLT,34)}${txt(210,10,'FREE FOR YOU',28,INK,'InterK','middle','letter-spacing="3"')}</g>`;
+  s+=`<g transform="translate(70,390) scale(${h1})" style="transform-origin:left">${txt(0,0,'WANT A',150,FROST,'Anton','start')}</g>`;
+  s+=`<g transform="translate(70,560) scale(${h1})" style="transform-origin:left">${txt(0,0,'FREE HOMEPAGE?',150,FROST,'Anton','start')}</g>`;
+  s+=`<g transform="translate(540,740) rotate(${-4*h2}) scale(${h2*0.88})"><path d="M-400,-120 H400 a40,40 0 0 1 40,40 V110 a40,40 0 0 1 -40,40 H-120 L-210,230 L-190,150 H-400 a40,40 0 0 1 -40,-40 V-80 a40,40 0 0 1 40,-40Z" fill="${VOLT}"/>${txt(0,70,'DEMO',270,INK,'Anton')}</g>`;
+  }
   // comment box
   const by=1024, o=eo(seg(t,1.0,1.4));
   s+=`<g opacity="${o}" transform="translate(0,${(1-o)*30})">${rect(60,by,960,104,'#0e2a34',52,'stroke="#2c5163" stroke-width="3"')}<circle cx="122" cy="${by+52}" r="30" fill="${INK}"/>${logo(122,by+36,0.6)}`;
@@ -220,17 +238,94 @@ function ctaScene(t){
   return s;
 }
 
+
+const bgStripes=()=>{let s=rect(0,0,W,H,ABYSS)+rect(0,0,W,H,'url(#gl1)');for(let k=-4;k<12;k++)s+=`<polygon points="${k*170},0 ${k*170+70},0 ${k*170-500},${H} ${k*170-570},${H}" fill="${VOLT}" opacity=".05"/>`;return s+rect(0,0,W,H,'url(#gl2)')};
+const bgSpot=()=>rect(0,0,W,H,ABYSS)+`<radialGradient id="sp" cx="50%" cy="38%" r="60%"><stop offset="0" stop-color="#0a5a74" stop-opacity=".9"/><stop offset="1" stop-color="#001820" stop-opacity="0"/></radialGradient>`+rect(0,0,W,H,'url(#sp)')+rect(0,0,W,H,'url(#dots)','0','opacity=".35"');
+
+// ---------- pivot variants ----------
+function pivotStack(t){
+  const n=SP.pivot.length; let i=0; for(let k=0;k<n;k++){if(t>=SP.ptimes[k])i=k;} const dt=t-SP.ptimes[i];
+  let s=defsBase()+bgBrand();
+  s+=txt(90,330,SP.label||'THE REAL PROBLEM',34,PERI,'InterK','start','letter-spacing="8"');
+  s+=rect(60,380,10,Math.min(1250,i*190+250),VOLT,5);
+  let y=520;
+  for(let k=0;k<=i;k++){
+    const w=SP.pivot[k], hl=SP.hl.includes(k), size=Math.min(150,100*880/tw(w,100)), cur=k===i;
+    const p=cur?eo(dt/0.22):1; const ox=(1-p)*-260;
+    if(hl&&cur||hl&&k<i)s+=`<rect x="${86+ox}" y="${y-size*0.86}" width="${tw(w,size)+40}" height="${size*1.1}" rx="12" fill="${VOLT}" opacity="${p}"/>`;
+    s+=txt(106+ox,y,w,size,hl?INK:(cur?FROST:'#5d7684'),'Anton','start',`opacity="${p}"`);
+    y+=190;
+  }
+  s+=brandBar();return s;
+}
+function pivotSlam(t){
+  const n=SP.pivot.length; let i=0; for(let k=0;k<n;k++){if(t>=SP.ptimes[k])i=k;} const dt=t-SP.ptimes[i];
+  const w=SP.pivot[i], hl=SP.hl.includes(i);
+  let s=defsBase()+rect(0,0,W,H,'#02080b')+rect(0,0,W,H,'url(#gl1)','0','opacity=".35"');
+  // previous words as small line at top
+  const prev=SP.pivot.slice(0,i).join('  ');
+  s+=txt(540,420,SP.label||'THE REAL PROBLEM',32,PERI,'InterK','middle','letter-spacing="8"');
+  if(prev)s+=txt(540,500,prev.length>26?prev.slice(0,prev.lastIndexOf(' ',26)):prev,46,'#4c6a79','InterK','middle');
+  if(prev.length>26)s+=txt(540,560,prev.slice(prev.lastIndexOf(' ',26)+1),46,'#4c6a79','InterK','middle');
+  const size=Math.min(260,100*940/tw(w,100)); const dir=i%2?1:-1; const p=eb(dt/0.25);
+  const bandCol=hl?VOLT:(i%2?TEAL:'#0c3341');
+  s+=`<g transform="translate(540,980) rotate(${dir*7}) translate(${(1-p)*dir*-900},0)"><rect x="-1100" y="-${size*0.62}" width="2200" height="${size*1.3}" fill="${bandCol}"/></g>`;
+  s+=`<g transform="translate(540,980) rotate(${dir*7}) translate(${(1-p)*dir*900},0) scale(${0.9+0.1*p})">${txt(0,size*0.36,w,size,hl?INK:FROST,'Anton')}</g>`;
+  for(let k=0;k<n;k++)s+=rect(540+(k-(n-1)/2)*50-18,1330,36,8,k<=i?VOLT:'#1e3a47',4);
+  s+=brandBar();return s;
+}
+
+// ---------- biz variants ----------
+const PROB_LINES={confusing:['Visitor got confused','Visitor left','Went to a rival'],slow:['Page took 8 seconds','Visitor left','Went to a rival'],lost:['Not found on Google','Customer found a rival','Booked someone else'],notif:['No reply at 3am','Lead went cold','Booked a rival'],old:['Site looks outdated','Visitor lost trust','Went to a rival']};
+function chipAt(t,ttl,t0,x,y,w=440){const p=eb(seg(t,t0,t0+0.35));if(p<=0)return '';return `<g transform="translate(${x+w/2},${y+48}) scale(${p}) translate(${-w/2},-48)">${rect(0,0,w,96,VOLT,48)}<circle cx="52" cy="48" r="26" fill="${INK}"/>${txt(52,60,'✓',34,VOLT,'InterK')}${txt(96,60,ttl,30,INK,'InterK','start')}</g>`}
+function phoneAt(id,inner,x,y,sc,rot,op=1){
+  return `<g transform="translate(${x},${y}) rotate(${rot}) scale(${sc})" opacity="${op}">${rect(-10,-10,580,1140,'#000',84,'opacity=".4"')}${rect(0,0,560,1120,'#0a0f12',78,'stroke="#31454f" stroke-width="4"')}<clipPath id="${id}"><rect x="0" y="0" width="512" height="1072" rx="56"/></clipPath><g clip-path="url(#${id})" transform="translate(24,24)">${inner}</g>${rect(210,14,140,16,'#0a0f12',8)}</g>`;
+}
+function bizSplit(t){
+  const SW=2.7; let s=defsBase()+bgSpot();
+  const pl=eb(seg(t,0.1,0.6)), pr=eb(seg(t,SW,SW+0.5));
+  const dim=eo(seg(t,SW,SW+0.4));
+  s+=phoneAt('pa',problemScreen(SP.state,Math.min(t,SW+0.4)),lerp(270,50,dim)+(1-pl)*-600,420+dim*30,0.82-dim*0.06,-5,1-dim*0.45);
+  s+=`<g transform="translate(${lerp(510,290,dim)+(1-pl)*-600},360)">${rect(-110,-34,220,68,RED,34)}${txt(0,12,'BEFORE',30,'#fff','InterK','middle','letter-spacing="4"')}</g>`;
+  if(pr>0){
+    s+=phoneAt('pb',mockSite(t,eo(seg(t,SW+0.6,5.4))*330),560+(1-pr)*700,380,0.84,4);
+    s+=`<g transform="translate(${790+(1-pr)*700},320)">${rect(-110,-34,220,68,VOLT,34)}${txt(0,12,'AFTER',30,INK,'InterK','middle','letter-spacing="4"')}</g>`;
+  }
+  s+=chipAt(t,'New enquiry',3.4,560,560,420)+chipAt(t,'Booking confirmed',3.9,560,780,420)+chipAt(t,'Call from a customer',4.4,560,1000,420);
+  s+=brandBar();return s;
+}
+function bizNotif(t){
+  const SW=2.7; let s=defsBase()+bgSpot();
+  s+=txt(540,330,'9:41',200,FROST,'InterK','middle','opacity=".92"')+txt(540,400,'Monday, ordinary day',30,PERI,'InterB');
+  const L=PROB_LINES[SP.state]||PROB_LINES.old, G=['New enquiry','Booking confirmed','Call from a customer'];
+  const card=(y,ttl,sub,col,ok,x)=>`<g transform="translate(${x},${y})">${rect(0,0,960,150,ok?VOLT:'#0e2a34',40,ok?'':'stroke="#2c5163" stroke-width="3"')}<circle cx="86" cy="75" r="42" fill="${ok?INK:col}"/>${txt(86,92,ok?'✓':'✕',48,ok?VOLT:'#fff','InterK')}${txt(160,66,ttl,42,ok?INK:FROST,'InterK','start')}${txt(160,112,sub,28,ok?'#26331a':PERI,'InterB','start')}</g>`;
+  const out=eo(seg(t,SW,SW+0.45));
+  for(let k=0;k<3;k++){
+    const p=eb(seg(t,0.2+k*0.55,0.55+k*0.55)); if(p<=0)continue;
+    s+=`<g opacity="${(1-out)*clamp(p)}">${card(520+k*180+(1-p)*-80,L[k],['just now','1 min ago','2 min ago'][k],RED,false,60+out*-1100)}</g>`;
+  }
+  for(let k=0;k<3;k++){
+    const p=eb(seg(t,SW+0.3+k*0.55,SW+0.65+k*0.55)); if(p<=0)continue;
+    s+=card(520+k*180+(1-p)*-80,G[k],['now','now','now'][k],'',true,60+(1-p)*1100)+'';
+  }
+  const cnt=Math.max(0,Math.min(3,Math.floor((t-SW-0.3)/0.55+0.65)));
+  if(cnt>0)s+=`<g transform="translate(540,1180)">${txt(0,0,'+'+cnt,210,VOLT,'Anton')}${txt(0,60,'new leads',34,PERI,'InterB')}</g>`;
+  s+=brandBar();return s;
+}
+// ---------- cta variants ----------
+const ctaTicket=t=>ctaScene(t,1), ctaBubble=t=>ctaScene(t,2);
+
 // ---------- main ----------
 function R(t){
   let svg='',cap=null;
   if(t<T_PIV){svg=SC[SP.id](t);cap=capAt(SP.caps,t);}
-  else if(t<T_BIZ){svg=pivotScene(t-T_PIV);}
-  else if(t<T_CTA){svg=bizScene(t-T_BIZ);cap=capAt(SP.bcaps,t-T_BIZ);}
-  else svg=ctaScene(t-T_CTA);
+  else if(t<T_BIZ){svg=[pivotScene,pivotStack,pivotSlam][SP.lv[0]](t-T_PIV);}
+  else if(t<T_CTA){svg=[bizScene,bizSplit,bizNotif][SP.lv[1]](t-T_BIZ);cap=capAt(SP.bcaps,t-T_BIZ);}
+  else svg=ctaScene(t-T_CTA,SP.lv[2]);
   // whip flash at section starts
   let fl=0;for(const b of [T_PIV,T_BIZ,T_CTA]){const d=t-b;if(d>=0&&d<0.14)fl=Math.max(fl,0.55*(1-d/0.14));}
   const flash=fl>0?`<rect width="${W}" height="${H}" fill="#fff" opacity="${fl}"/>`:'';
-  document.getElementById('stage').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${svg}${flash}</svg>`;
+  document.getElementById('stage').innerHTML=TH(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${svg}${flash}</svg>`);
   const c=document.getElementById('cap');
   if(cap){const k=eb(cap.dt/0.22);c.innerHTML=cap.text;c.style.opacity=clamp(cap.dt/0.08);c.style.transform=`scale(${0.82+0.18*k})`;}
   else c.style.opacity=0;

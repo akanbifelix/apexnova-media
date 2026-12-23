@@ -49,6 +49,11 @@ C={
 }
 cid=sys.argv[1]; OUT=sys.argv[2]; PREV=[float(x) for x in sys.argv[3:]]
 SP=dict(C[cid]); SP['id']=cid
+if os.environ.get('LV'): SP['lv']=[int(x) for x in os.environ['LV'].split(',')]
+else:
+    # rotate layouts so consecutive Reels never share a design: counter lives in engine/layout_counter.txt
+    _cf=os.path.dirname(HERE)+'/layout_counter.txt'; _n=int(open(_cf).read().strip()) if os.path.exists(_cf) else 0
+    SP['lv']=[_n%3,(_n+_n//3)%3,(2*_n+_n//3)%3]; open(_cf,'w').write(str(_n+1))
 # ---------- voiceover (Kokoro neural TTS) ----------
 import re
 from kokoro_onnx import Kokoro
@@ -120,16 +125,27 @@ def sticker(path,hgt=900,stroke=16):
     st=Image.new('RGBA',c.size,(238,243,246,255)); out.paste(st,(0,0),al); out.alpha_composite(c)
     return out
 stk=sticker(ASSETS+SP['photo']); b=io.BytesIO(); stk.save(b,'PNG'); STK='data:image/png;base64,'+base64.b64encode(b.getvalue()).decode(); STK_R=stk.height/stk.width
+
+THEMES={
+'volt':None,
+'sunset':dict(e7fd2e='ff8a3d',b9cc19='d96a1f',c9dd22='f0792b',**{'001820':'1a0b2e','003c4e':'3b1d5e','005a74':'6b2fa0','7185a9':'b79ae0','eef3f6':'fff1e6','0c3341':'2a1347','1f5266':'4d2a78','1e3a47':'3d2160','12323d':'2d1650','06222c':'22103a','1d4152':'43256b','3b6577':'6b4a96','31697f':'7a4fb0','02080b':'0d0518'}),
+'mint':dict(e7fd2e='35f2a6',b9cc19='1fbf80',c9dd22='2ad98f',**{'001820':'03140f','003c4e':'0a3d2e','005a74':'0f7a58','7185a9':'7fbfa6','eef3f6':'ecfbf4','0c3341':'0a2d22','1f5266':'17583f','1e3a47':'123d2e','12323d':'0c3326','06222c':'07261c','1d4152':'14452f','3b6577':'3f7a62','31697f':'2e8a68','02080b':'010806'}),
+'royal':dict(e7fd2e='ffc83d',b9cc19='d9a21a',c9dd22='f0b92b',**{'001820':'070b26','003c4e':'18267a','005a74':'2b3fc4','7185a9':'98a6ef','eef3f6':'eef1ff','0c3341':'0f1a52','1f5266':'27388f','1e3a47':'1a2766','12323d':'121d5a','06222c':'0c1445','1d4152':'223077','3b6577':'4458b0','31697f':'5468d0','02080b':'02030f'}),
+'ocean':dict(e7fd2e='2de2ff',b9cc19='12b4d1',c9dd22='1dcbe8',**{'001820':'00101c','003c4e':'003a5e','005a74':'006fa8','7185a9':'7fa8c9','eef3f6':'eaf6fc','0c3341':'08304a','1f5266':'12597f','1e3a47':'0f3f5c','12323d':'0a334d','06222c':'062a40','1d4152':'124a6c','3b6577':'3c7391','31697f':'2c88b0','02080b':'01070c'}),
+'rose':dict(e7fd2e='ff5fa8',b9cc19='d63a85',c9dd22='ee4d99',**{'001820':'1c0618','003c4e':'4a1040','005a74':'8a1f78','7185a9':'c797c0','eef3f6':'fff0f8','0c3341':'330a2c','1f5266':'5e1d55','1e3a47':'44133d','12323d':'36102f','06222c':'2a0b25','1d4152':'4f1748','3b6577':'8a4a82','31697f':'a04a96','02080b':'0e030c'}),
+}
+THEME_NAME=os.environ.get('THEME','volt'); TMAP=THEMES[THEME_NAME] or {}
+ACC=TMAP.get('e7fd2e','e7fd2e'); BGC=TMAP.get('001820','001820')
 html=f"""<html><head><meta charset="utf-8"><style>
 @font-face{{font-family:Anton;src:url(file://{ASSETS}anton.woff)}}
 @font-face{{font-family:InterK;src:url(file:///usr/share/fonts/opentype/inter/Inter-Black.otf)}}
 @font-face{{font-family:InterB;src:url(file:///usr/share/fonts/opentype/inter/Inter-Bold.otf)}}
-html,body{{margin:0;background:#001820;width:1080px;height:1920px;overflow:hidden}}
+html,body{{margin:0;background:#{BGC};width:1080px;height:1920px;overflow:hidden}}
 #stage{{position:absolute;left:0;top:0;width:1080px;height:1920px}}
 #cap{{position:absolute;left:0;top:1440px;width:1080px;box-sizing:border-box;padding:0 70px;text-align:center;font-family:InterK;font-size:76px;line-height:1.12;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.55),0 0 26px rgba(0,0,0,.7);transform-origin:50% 50%;opacity:0}}
-#cap b{{color:#e7fd2e}}
+#cap b{{color:#{ACC}}}
 </style></head><body><div id="stage"></div><div id="cap"></div><script>
-const SP={json.dumps(SP)};const T_PIV={T_PIV},T_BIZ={T_BIZ},T_CTA={T_CTA};const STICKER="{STK}";const STK_R={STK_R};
+const SP={json.dumps(SP)};const TMAP={json.dumps(TMAP)};const TH=s=>Object.keys(TMAP).length?s.replace(/#([0-9a-fA-F]{{6}})\\b/g,(m,h)=>TMAP[h.toLowerCase()]?'#'+TMAP[h.toLowerCase()]:m):s;const T_PIV={T_PIV},T_BIZ={T_BIZ},T_CTA={T_CTA};const STICKER="{STK}";const STK_R={STK_R};
 {open(HERE+'/core.js').read()}
 {open(HERE+'/scenes.js').read()}
 </script></body></html>"""

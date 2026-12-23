@@ -38,3 +38,6 @@ Slots (Lagos, +01:00): 09:00 morning Reel and 17:00 afternoon Reel.
 Keep 10 scheduled posts in Buffer (5 days). Refill when 8 or fewer remain: build new story Reels (new concepts, never reuse), push to GitHub, verify HTTP 200, schedule the next free 09:00 and 17:00 slots, up to 10.
 Every caption ends with the DEMO comment offer plus hashtags ending #apexnova. No dashes in captions.
 Never delete a post unless sure of its id and type: check media type (video vs image) first.
+
+## LAYOUT VARIETY (added Dec 23 2026, required)
+Felix does not want every Reel to look the same after the story part. The engine now has 3 designs for each of the pivot words, the phone/business scene and the DEMO call to action (env LV="p,b,c", each 0 to 2). If LV is not set, story.py rotates through combos with engine/layout_counter.txt, so back to back Reels never share a design. Do not set LV to 0,0,0 for new Reels. Commit layout_counter.txt after each run.
