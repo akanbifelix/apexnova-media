@@ -242,3 +242,73 @@ SC.queue=(t)=>{
   s+=brandBar();
   return s;
 };
+
+// ---------- G: lift button pressed again and again ----------
+SC.button=(t)=>{
+  let s=defsBase()+rect(0,0,W,H,'url(#night)');
+  for(let r=0;r<16;r++)s+=`<line x1="0" y1="${120+r*80}" x2="${W}" y2="${120+r*80}" stroke="#0c3242" stroke-width="2" opacity=".6"/>`;
+  s+=rect(0,1383,W,540,'#05161d')+rect(0,1383,W,10,'#0e3342');
+  // lift frame, closed doors, dead indicator
+  s+=rect(520,330,500,1053,'#0a2530',16,'stroke="#1d4b5d" stroke-width="6"');
+  s+=rect(548,420,444,963,'#6b8794',6)+rect(548,420,222,963,'#7d98a5',6)+`<line x1="770" y1="420" x2="770" y2="1383" stroke="#2b4652" stroke-width="7"/>`;
+  s+=`<polygon points="590,420 650,420 560,1383 548,1383 548,1383" fill="#fff" opacity=".08"/>`;
+  const blink=Math.sin(t*5)>0?1:0.35;
+  s+=rect(640,345,260,58,'#02080b',10)+txt(770,390,'– –',42,RED,'InterK','middle',`opacity="${blink}"`);
+  // button panel
+  const P=[1.2,1.65,2.05,2.4,2.7,2.98,3.25,3.5,3.75,4.0];
+  const n=P.filter(p=>t>=p).length; let lit=0; P.forEach(p=>{if(t>=p&&t<p+0.18)lit=1});
+  s+=rect(380,840,110,230,'#0f2a35',22,'stroke="#31697f" stroke-width="5"');
+  s+=`<circle cx="435" cy="935" r="34" fill="${lit?VOLT:'#3a4f58'}"/>`+(lit?`<circle cx="435" cy="935" r="52" fill="${VOLT}" opacity=".25"/>`:'')+`<polygon points="435,990 458,1025 412,1025" fill="#5a7482"/>`;
+  if(n>0&&t<5.2){s+=`<g transform="translate(435,790)">${txt(0,0,'×'+n,84,VOLT,'Anton')}</g>`}
+  // Ada
+  const arrive=eo(seg(t,0,1.0)), leave=seg(t,5.5,7.0);
+  let x=lerp(-160,150,arrive), f=1; if(t>=5.4){f=-1;x=lerp(150,-260,leave)}
+  const moving=t<1.0||t>=5.5; const wl=moving?walk(t,14,30):{lA:0,lB:0,aA:0,aB:0,bob:0};
+  let aA=wl.aA,aB=wl.aB,eyes='open',mouth='smile',brow=0,sweat=0,look=0.8,tilt=0;
+  if(t>=1.0&&t<5.4){let tap=0;P.forEach(p=>{tap=Math.max(tap,bump(t,p-0.1,0.22))});aA=74+tap*18;aB=0;
+    eyes=t<2.6?'open':'squint';mouth=t<2.6?'flat':'bleh';brow=t<2.6?0.3:0.9;sweat=seg(t,2.4,3.6);tilt=t>3.5?-4:0}
+  if(t>=4.4&&t<5.4){mouth='scream';brow=1}
+  if(t>=5.4){eyes='squint';mouth='flat';brow=0.5}
+  s+=groundShadow(x+30*f,1392,140);
+  s+=ada({x,y:1149+wl.bob*1.3,s:1.3,f,lA:wl.lA,lB:wl.lB,aA,aB,eyes,mouth,brow,look,eye:0.6,tilt,sweat,shadow:0});
+  if(t>=4.5&&t<5.5){const p=eb(seg(t,4.5,4.8));s+=`<g transform="translate(250,620) scale(${p})"><ellipse cx="0" cy="0" rx="160" ry="66" fill="#fff"/><polygon points="-60,56 -20,56 -80,100" fill="#fff"/>${txt(0,16,'come ON!',52,INK,'InterK')}</g>`}
+  s+=brandBar();
+  return s;
+};
+
+// ---------- H: website says open, door says closed ----------
+SC.hours=(t)=>{
+  let s=defsBase()+rect(0,0,W,H,'url(#night)');
+  for(let k=0;k<24;k++)s+=`<circle cx="${(k*191)%1080}" cy="${(k*89)%360+30}" r="${1+k%3}" fill="#fff" opacity=".4"/>`;
+  s+=rect(0,1383,W,540,'#05161d')+rect(0,1383,W,12,'#12394a');
+  // shop front on the right
+  s+=rect(450,500,570,883,'#10303c',14);
+  s+=rect(450,500,570,92,'#d4a01c',14)+[0,1,2,3,4,5].map(i=>rect(450+i*95,500,47.5,92,'#f0c43a')).join('');
+  s+=rect(490,660,250,520,'#0a1a20',12)+rect(490,660,250,520,'#9fb7c0',12,'opacity=".12"');
+  s+=rect(780,700,200,683,'#0a1a20',10,'stroke="#1d4b5d" stroke-width="5"')+rect(792,712,176,659,'#9fb7c0',8,'opacity=".1"')+rect(800,1000,14,150,'#e8f0f4',7);
+  // door rattle
+  const rat=(bump(t,1.5,0.2)+bump(t,1.9,0.2))*Math.sin(t*90)*4;
+  // clock board
+  s+=`<g transform="translate(615,620)">${rect(-100,-34,200,68,'#02080b',12,'stroke="#31697f" stroke-width="3"')}${txt(0,14,'3:30 PM',40,VOLT,'Anton')}</g>`;
+  // closed sign flips in
+  const fl=eb(seg(t,2.4,2.85));
+  if(t>=2.4)s+=`<g transform="translate(${880+rat},860) scale(1,${fl})">${rect(-80,-44,160,88,RED,14)}${txt(0,12,'CLOSED',36,'#fff','Anton')}</g>`;
+  // website card (the old info)
+  const c=eb(seg(t,0.3,0.7)); const old=seg(t,2.9,3.3);
+  s+=`<g transform="translate(250,470) scale(${c}) rotate(${-4*old})">${rect(-210,-130,420,260,'#f3f5f7',26,'stroke="#d3dae0" stroke-width="4"')}${rect(-210,-130,420,56,'#e1e8ec',26)}<circle cx="-180" cy="-102" r="8" fill="#ff6b6b"/><circle cx="-156" cy="-102" r="8" fill="#ffbe3d"/><circle cx="-132" cy="-102" r="8" fill="#3ec96b"/>${txt(0,-24,'yourshop.com',30,'#5a6b75','InterB')}${txt(0,50,'Open till 8pm',50,'#1b2a30','InterK')}${txt(0,100,'Mon to Sat',28,'#5a6b75','InterB')}</g>`;
+  if(old>0){const p=eb(seg(t,2.9,3.3));s+=`<g transform="translate(250,680) rotate(-8) scale(${p})"><line x1="-190" y1="-178" x2="${-190+380*p}" y2="-178" stroke="${RED}" stroke-width="9" stroke-linecap="round" transform="rotate(8 0 -178) translate(0,0)"/>${rect(-170,-46,340,92,'#0000',16,`stroke="${RED}" stroke-width="8"`)}${txt(0,22,'OUTDATED',66,RED,'Anton')}</g>`}
+  // Ada
+  const arrive=eo(seg(t,0,1.3)), leave=seg(t,4.7,6.6);
+  let x=lerp(-160,640,arrive), f=1; if(t>=4.5){f=-1;x=lerp(640,-260,leave)}
+  const moving=t<1.3||t>=4.7; const wl=moving?walk(t,14,30):{lA:0,lB:0,aA:0,aB:0,bob:0};
+  let aA=wl.aA,aB=wl.aB,eyes='open',mouth='smile',brow=0,sweat=0,tilt=0;
+  if(t>=1.4&&t<2.4){aA=lerp(0,98,eo(seg(t,1.4,1.55)))-bump(t,1.5,0.25)*14-bump(t,1.9,0.25)*14;tilt=-rat*0.5;eyes='open';mouth='flat'}
+  if(t>=2.4&&t<4.5){eyes='wide';mouth='o';brow=-0.7;aA=lerp(98,10,eo(seg(t,2.4,2.9)))}
+  if(t>=3.3&&t<4.5){eyes='squint';mouth='worry';brow=-0.8;sweat=seg(t,3.3,4.1)}
+  if(t>=4.5){eyes='squint';mouth='flat';brow=0.5}
+  s+=groundShadow(x+30*f,1392,140);
+  s+=ada({x,y:1149+wl.bob*1.3,s:1.3,f,lA:wl.lA,lB:wl.lB,aA,aB,eyes,mouth,brow,look:0.8,eye:0.6,tilt,sweat,shadow:0});
+  if(t>=3.6&&t<4.8){const p=eb(seg(t,3.6,3.9));s+=`<g transform="translate(${x-20},720) scale(${p})"><ellipse cx="0" cy="0" rx="150" ry="64" fill="#fff"/><polygon points="40,54 80,54 90,98" fill="#fff"/>${txt(0,16,'seriously?',48,INK,'InterK')}</g>`}
+  s+=brandBar();
+  return s;
+};

@@ -1,0 +1,17 @@
+{
+ "slug": "g-offer",
+ "kicker": "LEAD TIPS",
+ "title": ["5 FREE", "OFFERS THAT", "GET LEADS"],
+ "hl": "GET LEADS",
+ "sub": "A good free offer gives people a reason to message you today.",
+ "key": "OFFER",
+ "css": ".tip .big{left:auto;right:50px;top:60px;font-size:430px;color:#e7fd2e;-webkit-text-stroke:0;opacity:.14}.cover .h{font-size:140px;top:270px}.cover .chip{background:#eef3f6}.pill{background:#eef3f6}.bub.b{left:auto;right:68px}.bub.g{left:68px;right:auto}.tip .h{font-size:96px;right:200px}",
+ "cta": "WANT HELP SHAPING <em>YOUR</em> FREE OFFER?",
+ "tips": [
+  {"title": "A free quote", "why": "People want to know the price before they commit.", "bad": "Contact us for details", "good": "Get your free quote today"},
+  {"title": "A simple checklist", "why": "Give something useful they can use right away.", "bad": "Join our newsletter", "good": "Free checklist for your service"},
+  {"title": "A short free call", "why": "A small first step feels safe.", "bad": "Book a meeting", "good": "Free 15 minute call, no pressure"},
+  {"title": "A free sample", "why": "Let people try a small part before they buy.", "bad": "Buy to find out", "good": "Try one sample for free"},
+  {"title": "A free review", "why": "Show them what you can fix for them.", "bad": "We offer audits", "good": "Free review of your page"}
+ ]
+}

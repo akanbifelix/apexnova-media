@@ -36,6 +36,16 @@ C={
    pivot=['WHAT','REALLY','LOSES YOU','CUSTOMERS','IS NO','CLEAR NEXT STEP'],hl=[5],
    bcaps=[[0.2,2.6,"no clear next step?<br>they won't ask twice"],[2.8,5.6,'one clear <b>button</b> gets the call']],
    sfx=[('whoosh',0.1),('pop',1.4),('low',2.6),('pop',3.1),('fail',5.0),('whoosh',5.2)]),
+ 'button':dict(photo='p2_cut.png',state='slow',key='DEMO',
+   caps=[[0.3,2.8,'when you press the lift button ten times,'],[2.8,4.6,"it's not actually the lift"],[4.6,7.0,'that makes you <b>give up</b>']],
+   pivot=['WHAT','REALLY','LOSES YOU','CUSTOMERS','IS A','DEAD BUTTON'],hl=[5],
+   bcaps=[[0.2,2.6,"a button that does nothing?<br>they won't press twice"],[2.8,5.6,'a button that <b>works</b> gets the enquiry']],
+   sfx=[('beep',1.2),('beep',1.65),('beep',2.05),('beep',2.4),('beep',2.7),('beep',2.98),('beep',3.25),('beep',3.5),('beep',3.75),('beep',4.0),('buzz',4.5),('fail',5.6)]),
+ 'hours':dict(photo='p3_cut.png',state='old',key='DEMO',label='CHECK THIS TODAY',
+   caps=[[0.3,2.6,'when the website says open till 8,'],[2.6,4.3,'but the door says closed,'],[4.3,5.7,"you don't wait."],[5.7,7.0,'you <b>go next door</b>']],
+   pivot=['WRONG','HOURS AND','OLD DETAILS','COST YOU','CUSTOMERS'],hl=[2],
+   bcaps=[[0.2,2.6,"wrong hours online?<br>they lose trust"],[2.8,5.6,'keep it <b>up to date</b>']],
+   sfx=[('whoosh',0.2),('pop',0.4),('thud',1.5),('thud',1.9),('fail',2.5),('low',3.2),('whoosh',4.7)]),
 }
 cid=sys.argv[1]; OUT=sys.argv[2]; PREV=[float(x) for x in sys.argv[3:]]
 SP=dict(C[cid]); SP['id']=cid
@@ -74,7 +84,7 @@ for i,c in enumerate(SP['caps']):
     caps.append([max(0.05,st-0.05),en,c[2]]); VO.append((st,clips[i][0]))
 SP['caps']=caps
 # pivot: one sentence, chunk times from prefix lengths
-PS={'push':"what really loses you customers is a confusing site.",'battery':"what really loses you customers is a slow website.",'street':"if google can't find you, customers can't either.",'night':"your website should work while you sleep.",'shop':"your website is your shop front. make it look open.",'queue':"what really loses you customers is no clear next step."}[cid]
+PS={'push':"what really loses you customers is a confusing site.",'battery':"what really loses you customers is a slow website.",'street':"if google can't find you, customers can't either.",'night':"your website should work while you sleep.",'shop':"your website is your shop front. make it look open.",'queue':"what really loses you customers is no clear next step.",'button':"what really loses you customers is a dead button.",'hours':"wrong hours and old details cost you customers."}[cid]
 pw=PS.split(); pv=SP['pivot']
 full,sr=say(PS,1.0); fd=len(full)/sr
 # map each chunk to a word count by walking the sentence words

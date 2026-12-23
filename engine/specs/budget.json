@@ -1,0 +1,17 @@
+{
+ "slug": "g-budget",
+ "kicker": "ADS TIPS",
+ "title": ["SMALL BUDGET", "ADS THAT", "WORK"],
+ "hl": "WORK",
+ "sub": "You do not need a big budget. You need a simple plan.",
+ "key": "BUDGET",
+ "css": "body:before{background:radial-gradient(900px 800px at 100% 0,rgba(0,100,122,.8),transparent 62%),radial-gradient(760px 620px at -5% 100%,rgba(231,253,46,.2),transparent 60%)}.cover .h{text-align:right;left:40px;right:68px;font-size:132px}.cover .chip{left:auto;right:68px}.tip .h{color:#e7fd2e;font-size:100px}.tip .big{-webkit-text-stroke:3px #eef3f6}.bub.b{left:auto;right:68px}.bub.g{left:68px;right:auto}",
+ "cta": "WANT A SIMPLE <em>AD PLAN</em> FOR YOUR BUSINESS?",
+ "tips": [
+  {"title": "Pick one goal", "why": "One ad cannot do everything. Choose what you want first.", "bad": "Get more of everything", "good": "Get more calls this month"},
+  {"title": "Start with one audience", "why": "A small clear group beats a huge vague one.", "bad": "Show it to everyone", "good": "People who need what you sell"},
+  {"title": "Test two ads", "why": "Change one thing at a time so you learn what works.", "bad": "Change everything at once", "good": "Same offer, two headlines"},
+  {"title": "Give it a few days", "why": "Ads need time to find the right people.", "bad": "Switch it off after one day", "good": "Let it run, then check the results"},
+  {"title": "Count real leads", "why": "Likes feel nice but they do not pay the bills.", "bad": "Count only likes", "good": "Count calls and messages"}
+ ]
+}
