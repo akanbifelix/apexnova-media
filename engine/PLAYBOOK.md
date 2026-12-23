@@ -30,3 +30,11 @@ Buffer limit is 10 scheduled posts. Slots (Africa/Lagos, +01:00): carousel 12:00
 ## VOICEOVER (required on every story Reel)
 Felix wants Reels that TALK. story.py now speaks every Reel with Kokoro neural TTS (voice am_michael): story captions, the pivot sentence, the biz line and the CTA line, all timed to the on-screen words.
 Setup in a fresh session: `pip install kokoro-onnx soundfile --break-system-packages`, then download kokoro-v1.0.int8.onnx and voices-v1.0.bin from https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/ into /home/claude/tts/ as kokoro.onnx and voices.bin. For a new concept, add a pivot sentence to the PS dict in story.py whose words match the pivot chunks in order. Name new files reels/v-<concept>.mp4. Never publish a silent Reel.
+
+## !!! CURRENT RULES, THESE OVERRIDE EVERYTHING ABOVE (changed Dec 23 2026) !!!
+Felix says carousels are not performing. REELS ONLY from now on. Do NOT build or schedule carousels.
+Cadence: 2 story Reels a day with a voiceover (see VOICEOVER and STORY REELS sections).
+Slots (Lagos, +01:00): 09:00 morning Reel and 17:00 afternoon Reel.
+Keep 10 scheduled posts in Buffer (5 days). Refill when 8 or fewer remain: build new story Reels (new concepts, never reuse), push to GitHub, verify HTTP 200, schedule the next free 09:00 and 17:00 slots, up to 10.
+Every caption ends with the DEMO comment offer plus hashtags ending #apexnova. No dashes in captions.
+Never delete a post unless sure of its id and type: check media type (video vs image) first.
