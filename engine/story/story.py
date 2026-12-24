@@ -46,6 +46,21 @@ C={
    pivot=['WRONG','HOURS AND','OLD DETAILS','COST YOU','CUSTOMERS'],hl=[2],
    bcaps=[[0.2,2.6,"wrong hours online?<br>they lose trust"],[2.8,5.6,'keep it <b>up to date</b>']],
    sfx=[('whoosh',0.2),('pop',0.4),('thud',1.5),('thud',1.9),('fail',2.5),('low',3.2),('whoosh',4.7)]),
+ 'umbrella':dict(photo='p5_cut.png',state='slow',key='DEMO',
+   caps=[[0.3,2.8,'when your umbrella flips inside out,'],[2.8,4.6,"it's not actually the wind"],[4.6,7.0,'that <b>ruins your day</b>']],
+   pivot=['WHAT','REALLY','LOSES YOU','CUSTOMERS','IS A','BROKEN SITE'],hl=[5],
+   bcaps=[[0.2,2.6,"a broken site?<br>they won't come back"],[2.8,5.6,'a site that <b>just works</b> keeps them']],
+   sfx=[('whoosh',1.4),('thud',1.9),('fail',2.6),('low',3.4),('whoosh',4.8)]),
+ 'keys':dict(photo='p1_cut.png',state='lost',key='DEMO',
+   caps=[[0.3,2.8,"when you can't find your keys,"],[2.8,4.6,"it's not actually the door"],[4.6,7.0,'that keeps you <b>locked out</b>']],
+   pivot=['IF','CUSTOMERS','CAN\'T FIND','YOUR NUMBER','THEY WON\'T','CALL'],hl=[3],
+   bcaps=[[0.2,2.6,"phone number hidden?<br>they won't hunt for it"],[2.8,5.6,'put it <b>front and centre</b>']],
+   sfx=[('pop',1.5),('pop',1.9),('pop',2.3),('pop',2.7),('low',3.2),('fail',4.0),('whoosh',4.9)]),
+ 'gps':dict(photo='p2_cut.png',state='lost',key='DEMO',
+   caps=[[0.3,2.8,'when your map keeps saying "recalculating",'],[2.8,4.6,"it's not actually the road"],[4.6,7.0,'that <b>wears you out</b>']],
+   pivot=['A','CLEAR PATH','GETS','CUSTOMERS','TO YOU'],hl=[1],label='THE FIX',
+   bcaps=[[0.2,2.6,"a confusing path?<br>they turn around"],[2.8,5.6,'a <b>clear path</b> gets the enquiry']],
+   sfx=[('beep',1.0),('beep',1.8),('beep',2.6),('buzz',3.4),('fail',4.0),('whoosh',4.9)]),
 }
 cid=sys.argv[1]; OUT=sys.argv[2]; PREV=[float(x) for x in sys.argv[3:]]
 SP=dict(C[cid]); SP['id']=cid
@@ -89,7 +104,7 @@ for i,c in enumerate(SP['caps']):
     caps.append([max(0.05,st-0.05),en,c[2]]); VO.append((st,clips[i][0]))
 SP['caps']=caps
 # pivot: one sentence, chunk times from prefix lengths
-PS={'push':"what really loses you customers is a confusing site.",'battery':"what really loses you customers is a slow website.",'street':"if google can't find you, customers can't either.",'night':"your website should work while you sleep.",'shop':"your website is your shop front. make it look open.",'queue':"what really loses you customers is no clear next step.",'button':"what really loses you customers is a dead button.",'hours':"wrong hours and old details cost you customers."}[cid]
+PS={'push':"what really loses you customers is a confusing site.",'battery':"what really loses you customers is a slow website.",'street':"if google can't find you, customers can't either.",'night':"your website should work while you sleep.",'shop':"your website is your shop front. make it look open.",'queue':"what really loses you customers is no clear next step.",'button':"what really loses you customers is a dead button.",'hours':"wrong hours and old details cost you customers.",'umbrella':"what really loses you customers is a broken site.",'keys':"if customers can't find your number, they won't call.",'gps':"a clear path gets customers to you."}[cid]
 pw=PS.split(); pv=SP['pivot']
 full,sr=say(PS,1.0); fd=len(full)/sr
 # map each chunk to a word count by walking the sentence words

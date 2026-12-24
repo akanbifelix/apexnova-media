@@ -312,3 +312,100 @@ SC.hours=(t)=>{
   s+=brandBar();
   return s;
 };
+
+// ---------- umbrella flips inside out ----------
+SC.umbrella=(t)=>{
+  let s=defsBase()+rect(0,0,W,H,'url(#night)');
+  s+=rect(0,1383,W,540,'#05161d')+rect(0,1383,W,12,'#12394a');
+  // rain
+  for(let k=0;k<46;k++){const x=((k*97)%1200)-60+t*60, y=((k*181+t*900)%1500)-40;s+=`<line x1="${x}" y1="${y}" x2="${x-16}" y2="${y+46}" stroke="#8fd6ff" stroke-width="4" opacity=".45" stroke-linecap="round"/>`}
+  // puddle
+  s+=`<ellipse cx="760" cy="1405" rx="190" ry="22" fill="#12394a"/>`;
+  const arrive=eo(seg(t,0,1.3)), leave=seg(t,4.8,6.7);
+  let x=lerp(-160,500,arrive), f=1; if(t>=4.7){f=-1;x=lerp(500,-260,leave)}
+  const moving=t<1.3||t>=4.8; const wl=moving?walk(t,14,30):{lA:0,lB:0,aA:0,aB:0,bob:0};
+  const flip=eb(seg(t,1.6,2.0)), hold=t<4.7;
+  let aA=wl.aA,aB=wl.aB,eyes='open',mouth='smile',brow=0,sweat=0,lean=0,tilt=0;
+  if(hold)aA=172;
+  if(t>=1.4&&t<4.7){lean=-10*bump(t,1.4,1.0)-3;eyes='wide';mouth='o';brow=-0.7}
+  if(t>=3.2&&t<4.7){eyes='squint';mouth='worry';brow=-0.8;sweat=seg(t,3.2,4.1)}
+  if(t>=4.7){eyes='squint';mouth='flat';brow=0.5}
+  // gust lines
+  if(t>=1.3&&t<2.6){const g=seg(t,1.3,2.6);for(let k=0;k<5;k++){const y=520+k*95,xx=1200-g*1500-k*70;s+=`<path d="M${xx},${y} q60,-24 120,0 t120,0" stroke="#fff" stroke-width="6" fill="none" opacity=".55" stroke-linecap="round"/>`}}
+  s+=groundShadow(x+30*f,1392,140);
+  s+=ada({x,y:1149+wl.bob*1.3,s:1.3,f,lA:wl.lA,lB:wl.lB,aA,aB,eyes,mouth,brow,look:0.8,eye:0.6,lean,tilt,sweat,shadow:0});
+  if(hold){
+    const ux=x+65*f, uy=746; const sc=lerp(1,-0.75,flip); const rot=Math.sin(t*30)*4*bump(t,1.5,0.7);
+    s+=`<g transform="translate(${ux},${uy}) rotate(${rot})"><line x1="0" y1="0" x2="0" y2="-150" stroke="#cfd8dc" stroke-width="10" stroke-linecap="round"/><g transform="translate(0,-150) scale(1,${sc})"><path d="M-230,0 Q-210,-170 0,-170 Q210,-170 230,0 Q190,26 115,0 Q58,26 0,0 Q-58,26 -115,0 Q-190,26 -230,0Z" fill="${VOLT}"/>${[-120,-60,0,60,120].map(r=>`<line x1="0" y1="-170" x2="${r*1.7}" y2="-2" stroke="#b9cc19" stroke-width="4"/>`).join('')}</g></g>`;
+  }else{
+    s+=`<g transform="translate(560,1370) rotate(-12) scale(.5,.4)"><path d="M-230,0 Q-210,170 0,170 Q210,170 230,0 Q190,-26 115,0 Q58,-26 0,0 Q-58,-26 -115,0 Q-190,-26 -230,0Z" fill="${VOLT}"/><line x1="0" y1="-170" x2="0" y2="-330" stroke="#cfd8dc" stroke-width="16"/></g>`;
+  }
+  if(t>=3.4&&t<4.8){const p=eb(seg(t,3.4,3.7));s+=`<g transform="translate(${x+170},720) scale(${p})"><ellipse cx="0" cy="0" rx="150" ry="64" fill="#fff"/><polygon points="-60,54 -20,54 -90,100" fill="#fff"/>${txt(0,16,'again?!',52,INK,'InterK')}</g>`}
+  s+=brandBar();
+  return s;
+};
+
+// ---------- lost keys, locked out ----------
+SC.keys=(t)=>{
+  let s=defsBase()+rect(0,0,W,H,'url(#night)');
+  for(let k=0;k<20;k++)s+=`<circle cx="${(k*173)%1080}" cy="${(k*97)%360+30}" r="${1+k%3}" fill="#fff" opacity=".35"/>`;
+  s+=rect(0,1383,W,540,'#05161d')+rect(0,1383,W,12,'#12394a');
+  // house door on the right
+  s+=rect(620,420,420,963,'#10303c',16)+rect(680,520,300,863,'#6b3a1c',14)+rect(700,540,260,380,'#7d4824',10)+rect(700,950,260,400,'#7d4824',10);
+  s+=`<circle cx="700" cy="1000" r="20" fill="#e7c44a"/><rect x="690" y="1030" width="20" height="50" rx="6" fill="#222"/>`;
+  s+=rect(640,1383,380,14,'#3a4a52',4);
+  // lock glow
+  const gl=0.5+0.5*Math.sin(t*5); s+=`<circle cx="700" cy="1000" r="${34+gl*10}" fill="${RED}" opacity="${0.15+gl*0.15}"/>`;
+  // Ada pats pockets
+  const arrive=eo(seg(t,0,1.2)), leave=seg(t,5.0,6.8);
+  let x=lerp(-160,330,arrive), f=1; if(t>=4.9){f=-1;x=lerp(330,-260,leave)}
+  const moving=t<1.2||t>=5.0; const wl=moving?walk(t,14,30):{lA:0,lB:0,aA:0,aB:0,bob:0};
+  let aA=wl.aA,aB=wl.aB,eyes='open',mouth='smile',brow=0,sweat=0,tilt=0,look=0.8,eye=0.5;
+  if(t>=1.3&&t<4.9){const k=t*13;aA=28+Math.sin(k)*14;aB=28+Math.cos(k)*14;eyes='wide';mouth='o';brow=-0.7;tilt=Math.sin(t*4)*5}
+  if(t>=3.2&&t<4.9){eyes='squint';mouth='worry';brow=-0.8;sweat=seg(t,3.2,4.1)}
+  if(t>=4.9){eyes='squint';mouth='flat';brow=0.5;tilt=0}
+  s+=groundShadow(x+30*f,1392,140);
+  s+=ada({x,y:1149+wl.bob*1.3,s:1.3,f,lA:wl.lA,lB:wl.lB,aA,aB,eyes,mouth,brow,look,eye,tilt,sweat,shadow:0});
+  // question marks
+  if(t>=1.5&&t<4.9)for(let k=0;k<3;k++){const p=eb(seg(t,1.5+k*0.35,1.9+k*0.35));s+=`<g transform="translate(${x-120+k*120},${650-k*24-Math.sin(t*4+k)*8}) scale(${p})">${txt(0,0,'?',100,VOLT,'Anton')}</g>`}
+  // distant keys glint on the ground far right bottom of view, unreachable
+  s+=`<g transform="translate(560,1360)"><circle r="20" fill="none" stroke="#cfd8dc" stroke-width="7"/><rect x="18" y="-6" width="56" height="12" rx="4" fill="#cfd8dc"/><rect x="52" y="6" width="8" height="14" fill="#cfd8dc"/></g>`;
+  if(t>=2.6&&t<4.9){const p=eb(seg(t,2.6,3.0));s+=`<g transform="translate(${x+130},520) scale(${p})"><ellipse cx="0" cy="0" rx="170" ry="64" fill="#fff"/><polygon points="-70,54 -30,54 -100,100" fill="#fff"/>${txt(0,16,'where are they?',42,INK,'InterK')}</g>`}
+  s+=brandBar();
+  return s;
+};
+
+// ---------- GPS recalculating ----------
+SC.gps=(t)=>{
+  let s=defsBase()+rect(0,0,W,H,'url(#night)');
+  s+=rect(0,1383,W,540,'#05161d')+rect(0,1383,W,12,'#12394a');
+  // big phone with map
+  const ph=eb(seg(t,0.2,0.7));
+  s+=`<g transform="translate(700,830) scale(${ph}) rotate(${Math.sin(t*2)*1.5})">${rect(-240,-400,480,800,'#0a1a20',46,'stroke="#31697f" stroke-width="8"')}${rect(-214,-370,428,740,'#0c2a36',30)}`;
+  for(let k=-3;k<=3;k++)s+=`<line x1="${k*60}" y1="-360" x2="${k*60+40}" y2="360" stroke="#1d4b5d" stroke-width="14"/>`;
+  for(let k=-3;k<=3;k++)s+=`<line x1="-205" y1="${k*95}" x2="205" y2="${k*95-30}" stroke="#1d4b5d" stroke-width="14"/>`;
+  // route: loops around, recalculating
+  const pts=[[-150,280],[-150,100],[0,60],[0,-100],[-120,-150],[-120,-250],[100,-250]];
+  const drawn=Math.min(pts.length-1,Math.floor(seg(t,0.8,4.0)*(pts.length-1)));
+  let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=1;i<=drawn;i++)d+=` L${pts[i][0]},${pts[i][1]}`;
+  s+=`<path d="${d}" stroke="${VOLT}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const dp=pts[Math.min(drawn,pts.length-1)]; s+=`<circle cx="${dp[0]}" cy="${dp[1]}" r="${20+Math.sin(t*8)*4}" fill="#3aa0ff" stroke="#fff" stroke-width="6"/>`;
+  const rc=(t>=2.0)?0.6+0.4*Math.sin(t*9):0;
+  s+=rect(-190,-340,380,70,'#02080b',18,'opacity=".9"')+txt(0,-293,t>=2.0?'Recalculating...':'Route found',34,t>=2.0?RED:VOLT,'InterK');
+  s+=`</g>`;
+  if(rc>0)s+=`<circle cx="700" cy="560" r="${380+rc*40}" fill="none" stroke="${RED}" stroke-width="6" opacity="${rc*0.25}"/>`;
+  // Ada
+  const arrive=eo(seg(t,0,1.2)), leave=seg(t,5.0,6.8);
+  let x=lerp(-160,270,arrive), f=1; if(t>=4.9){f=-1;x=lerp(270,-260,leave)}
+  const moving=t<1.2||t>=5.0; const wl=moving?walk(t,14,30):{lA:0,lB:0,aA:0,aB:0,bob:0};
+  let aA=wl.aA,aB=wl.aB,eyes='open',mouth='smile',brow=0,sweat=0,tilt=0;
+  if(t>=1.3&&t<4.9){aA=lerp(0,95,eo(seg(t,1.3,1.6)));eyes='open';mouth='flat';tilt=Math.sin(t*3)*4}
+  if(t>=2.4&&t<4.9){eyes='wide';mouth='o';brow=-0.7}
+  if(t>=3.4&&t<4.9){eyes='squint';mouth='worry';brow=-0.8;sweat=seg(t,3.4,4.2)}
+  if(t>=4.9){eyes='squint';mouth='flat';brow=0.5;tilt=0}
+  s+=groundShadow(x+30*f,1392,140);
+  s+=ada({x,y:1149+wl.bob*1.3,s:1.3,f,lA:wl.lA,lB:wl.lB,aA,aB,eyes,mouth,brow,look:0.9,eye:0.7,tilt,sweat,shadow:0});
+  if(t>=3.6&&t<4.9){const p=eb(seg(t,3.6,3.9));s+=`<g transform="translate(${x-20},620) scale(${p})"><ellipse cx="0" cy="0" rx="160" ry="64" fill="#fff"/><polygon points="40,54 80,54 90,98" fill="#fff"/>${txt(0,16,'which way?!',46,INK,'InterK')}</g>`}
+  s+=brandBar();
+  return s;
+};
