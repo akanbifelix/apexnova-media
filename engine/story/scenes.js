@@ -409,3 +409,60 @@ SC.gps=(t)=>{
   s+=brandBar();
   return s;
 };
+
+// ---------- sticky note maze ----------
+SC.sticky=(t)=>{
+  let s=defsBase()+rect(0,0,W,H,'url(#night)');
+  s+=rect(0,1383,W,540,'#05161d')+rect(0,1383,W,12,'#12394a');
+  const cols=['#ffe45c','#ff8fb1','#7fe3ff','#9dff8a','#ffb35c'];
+  const N=34;
+  for(let k=0;k<N;k++){
+    const d=0.2+k*0.12; if(t<d)continue;
+    const p=eb(seg(t,d,d+0.3)); const cx=110+(k%6)*170+((k*37)%40)-20, cy=330+Math.floor(k/6)*170+((k*53)%30);
+    const rot=((k*29)%24)-12+Math.sin(t*3+k)*1.2;
+    s+=`<g transform="translate(${cx},${cy}) rotate(${rot}) scale(${p})">${rect(-70,-70,140,140,cols[k%5],6,'opacity=".95"')}${rect(-50,-34,100,8,'#0003',4)}${rect(-50,-12,70,8,'#0003',4)}${rect(-50,10,86,8,'#0003',4)}</g>`;
+  }
+  const arrive=eo(seg(t,0,1.2)), leave=seg(t,5.0,6.8);
+  let x=lerp(-160,330,arrive), f=1; if(t>=4.9){f=-1;x=lerp(330,-260,leave)}
+  const moving=t<1.2||t>=5.0; const wl=moving?walk(t,14,30):{lA:0,lB:0,aA:0,aB:0,bob:0};
+  let aA=wl.aA,aB=wl.aB,eyes='open',mouth='smile',brow=0,sweat=0,tilt=0,look=0.8,eye=0.5;
+  if(t>=1.3&&t<4.9){aA=lerp(0,110,eo(seg(t,1.3,1.7)));aB=lerp(0,70,eo(seg(t,1.5,1.9)));eyes='wide';mouth='o';brow=-0.7;tilt=Math.sin(t*4)*5;eye=Math.sin(t*5)*0.8}
+  if(t>=3.2&&t<4.9){eyes='squint';mouth='worry';brow=-0.8;sweat=seg(t,3.2,4.1)}
+  if(t>=4.9){eyes='squint';mouth='flat';brow=0.5;tilt=0}
+  s+=groundShadow(x+30*f,1392,140);
+  s+=ada({x,y:1149+wl.bob*1.3,s:1.3,f,lA:wl.lA,lB:wl.lB,aA,aB,eyes,mouth,brow,look,eye,tilt,sweat,shadow:0});
+  if(t>=2.8&&t<4.9){const p=eb(seg(t,2.8,3.1));s+=`<g transform="translate(${x+170},1010) scale(${p})"><ellipse cx="0" cy="0" rx="190" ry="64" fill="#fff"/><polygon points="-90,54 -50,54 -110,100" fill="#fff"/>${txt(0,16,'which one?!',46,INK,'InterK')}</g>`}
+  s+=brandBar();
+  return s;
+};
+
+// ---------- wrong order at the restaurant ----------
+SC.order=(t)=>{
+  let s=defsBase()+rect(0,0,W,H,'url(#night)');
+  s+=rect(0,1383,W,540,'#05161d')+rect(0,1383,W,12,'#12394a');
+  for(let k=0;k<3;k++)s+=`<line x1="${200+k*320}" y1="250" x2="${200+k*320}" y2="380" stroke="#777" stroke-width="4"/><path d="M${140+k*320},380 h120 a60,60 0 0 1 -120,0z" fill="#e7c44a" opacity=".85"/><circle cx="${200+k*320}" cy="430" r="150" fill="#e7c44a" opacity=".07"/>`;
+  // table on the right
+  s+=rect(560,1070,470,26,'#8a5a3a',8)+rect(620,1096,26,287,'#6b3a1c',4)+rect(940,1096,26,287,'#6b3a1c',4);
+  // menu board
+  s+=rect(70,520,340,230,'#10303c',16,'stroke="#31697f" stroke-width="6"')+txt(240,610,'MENU',52,VOLT,'Anton')+rect(110,640,260,10,'#2a5a6d',4)+rect(110,676,200,10,'#2a5a6d',4);
+  // plate slides in
+  const slide=eo(seg(t,2.9,3.6)); const px=lerp(1200,790,slide);
+  s+=`<g transform="translate(${px},1050)"><ellipse cx="0" cy="8" rx="150" ry="26" fill="#eef3f6"/><ellipse cx="0" cy="0" rx="120" ry="20" fill="#dfe8ec"/>`;
+  [[-60,-20],[-20,-34],[30,-26],[70,-14],[0,-8],[-40,-6]].forEach(([a,b],i)=>{s+=`<ellipse cx="${a}" cy="${b}" rx="38" ry="22" fill="${i%2?'#4cd05a':'#2fae43'}" transform="rotate(${i*25} ${a} ${b})"/>`});
+  s+=`</g>`;
+  // Ada
+  const arrive=eo(seg(t,0,1.2)), leave=seg(t,5.0,6.8);
+  let x=lerp(-160,330,arrive), f=1; if(t>=4.9){f=-1;x=lerp(330,-260,leave)}
+  const moving=t<1.2||t>=5.0; const wl=moving?walk(t,14,30):{lA:0,lB:0,aA:0,aB:0,bob:0};
+  let aA=wl.aA,aB=wl.aB,eyes='open',mouth='smile',brow=0,sweat=0,tilt=0,look=0.8,eye=0.5;
+  if(t>=1.3&&t<2.9){aA=lerp(0,70,eo(seg(t,1.3,1.6)));mouth='grin'}
+  if(t>=3.4&&t<4.9){eyes='wide';mouth='o';brow=-0.7;aA=lerp(70,20,eo(seg(t,3.4,3.8)));tilt=Math.sin(t*4)*4}
+  if(t>=3.9&&t<4.9){eyes='squint';mouth='worry';brow=-0.8;sweat=seg(t,3.9,4.5)}
+  if(t>=4.9){eyes='squint';mouth='flat';brow=0.5;tilt=0}
+  s+=groundShadow(x+30*f,1392,140);
+  s+=ada({x,y:1149+wl.bob*1.3,s:1.3,f,lA:wl.lA,lB:wl.lB,aA,aB,eyes,mouth,brow,look,eye,tilt,sweat,shadow:0});
+  if(t>=1.4&&t<2.9){const p=eb(seg(t,1.4,1.7));s+=`<g transform="translate(${x+160},760) scale(${p})"><ellipse cx="0" cy="0" rx="230" ry="68" fill="#fff"/><polygon points="-110,58 -70,58 -120,100" fill="#fff"/>${txt(0,16,'one burger please!',44,INK,'InterK')}</g>`}
+  if(t>=3.7&&t<4.9){const p=eb(seg(t,3.7,4.0));s+=`<g transform="translate(${x+150},760) scale(${p})"><ellipse cx="0" cy="0" rx="190" ry="64" fill="#fff"/><polygon points="-90,54 -50,54 -110,100" fill="#fff"/>${txt(0,16,'that is a salad',44,INK,'InterK')}</g>`}
+  s+=brandBar();
+  return s;
+};

@@ -61,6 +61,16 @@ C={
    pivot=['A','CLEAR PATH','GETS','CUSTOMERS','TO YOU'],hl=[1],label='THE FIX',
    bcaps=[[0.2,2.6,"a confusing path?<br>they turn around"],[2.8,5.6,'a <b>clear path</b> gets the enquiry']],
    sfx=[('beep',1.0),('beep',1.8),('beep',2.6),('buzz',3.4),('fail',4.0),('whoosh',4.9)]),
+ 'sticky':dict(photo='p3_cut.png',state='confusing',key='DEMO',
+   caps=[[0.3,2.8,'when your wall is covered in sticky notes,'],[2.8,4.6,"it's not actually the notes"],[4.6,7.0,'that make you <b>lose track</b>']],
+   pivot=['WHAT','REALLY','LOSES YOU','CUSTOMERS','IS','TOO MUCH CLUTTER'],hl=[5],
+   bcaps=[[0.2,2.6,"too much on the page?<br>they can't find a thing"],[2.8,5.6,'keep it <b>simple and clear</b>']],
+   sfx=[('pop',0.5),('pop',0.9),('pop',1.3),('pop',1.7),('pop',2.1),('pop',2.5),('low',3.2),('fail',4.0),('whoosh',4.9)]),
+ 'order':dict(photo='p4_cut.png',state='confusing',key='DEMO',
+   caps=[[0.3,2.6,'when you ask for a burger'],[2.6,4.2,'and they bring a salad,'],[4.2,7.0,"you don't blame the food, you <b>lose trust</b>"]],
+   pivot=['SAY','WHAT YOU','DO','SO CUSTOMERS','GET WHAT','THEY EXPECT'],hl=[2],label='THE FIX',
+   bcaps=[[0.2,2.6,"site says one thing?<br>they expect another"],[2.8,5.6,'say what you do <b>clearly</b>']],
+   sfx=[('pop',1.5),('whoosh',2.9),('thud',3.5),('fail',4.0),('whoosh',4.9)]),
 }
 cid=sys.argv[1]; OUT=sys.argv[2]; PREV=[float(x) for x in sys.argv[3:]]
 SP=dict(C[cid]); SP['id']=cid
@@ -104,7 +114,7 @@ for i,c in enumerate(SP['caps']):
     caps.append([max(0.05,st-0.05),en,c[2]]); VO.append((st,clips[i][0]))
 SP['caps']=caps
 # pivot: one sentence, chunk times from prefix lengths
-PS={'push':"what really loses you customers is a confusing site.",'battery':"what really loses you customers is a slow website.",'street':"if google can't find you, customers can't either.",'night':"your website should work while you sleep.",'shop':"your website is your shop front. make it look open.",'queue':"what really loses you customers is no clear next step.",'button':"what really loses you customers is a dead button.",'hours':"wrong hours and old details cost you customers.",'umbrella':"what really loses you customers is a broken site.",'keys':"if customers can't find your number, they won't call.",'gps':"a clear path gets customers to you."}[cid]
+PS={'push':"what really loses you customers is a confusing site.",'battery':"what really loses you customers is a slow website.",'street':"if google can't find you, customers can't either.",'night':"your website should work while you sleep.",'shop':"your website is your shop front. make it look open.",'queue':"what really loses you customers is no clear next step.",'button':"what really loses you customers is a dead button.",'hours':"wrong hours and old details cost you customers.",'umbrella':"what really loses you customers is a broken site.",'keys':"if customers can't find your number, they won't call.",'gps':"a clear path gets customers to you.",'sticky':"what really loses you customers is too much clutter.",'order':"say what you do, so customers get what they expect."}[cid]
 pw=PS.split(); pv=SP['pivot']
 full,sr=say(PS,1.0); fd=len(full)/sr
 # map each chunk to a word count by walking the sentence words
