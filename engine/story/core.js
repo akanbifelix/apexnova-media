@@ -47,7 +47,7 @@ function ada(o){
     <circle cx="-4" cy="-84" r="31" fill="${hair}"/><circle cy="-6" r="69" fill="${hair}"/>
     <circle r="58" fill="${skin}"/>
     <path d="M-60,-6 Q-52,-64 2,-66 Q54,-62 60,-4 Q38,-40 -2,-42 Q-40,-40 -60,-6Z" fill="${hair}"/>
-    ${B}${E}${bL}${bR}${M}${TR}${SW}</g>`;
+    ${B}${E}${bL}${bR}${M}${TR}${SW}${o.extra||''}</g>`;
   const torso=`<rect x="-62" y="-196" width="124" height="208" rx="54" fill="${hoodie}"/>
     <ellipse cx="0" cy="-190" rx="46" ry="16" fill="#00000026"/>
     <rect x="-34" y="-86" width="68" height="46" rx="14" fill="#0000001c"/>
@@ -104,9 +104,9 @@ function mockSite(t,scroll){
   let s=rect(0,0,512,1800,'#06222c');
   s+=rect(0,0,512,1800,'url(#gl1)','0','opacity=".7"');
   s+=`${logo(44,34,0.75)}${txt(76,62,'YourBrand',30,FROST,'InterK','start')}${rect(402,28,84,40,'#0000',20,'stroke="#3b6577" stroke-width="2"')}${txt(444,56,'Menu',20,FROST,'InterB')}`;
-  s+=txt(40,190,'Customers find you.',60,FROST,'InterK','start');
-  s+=txt(40,258,'Then they',60,FROST,'InterK','start');
-  s+=txt(40,326,'book you.',60,VOLT,'InterK','start');
+  s+=txt(40,190,'Customers find',54,FROST,'InterK','start');
+  s+=txt(40,258,'you. Then they',54,FROST,'InterK','start');
+  s+=txt(40,326,'book you.',54,VOLT,'InterK','start');
   s+=txt(40,384,'Fast, clear and made to get calls.',24,PERI,'InterB','start');
   s+=rect(40,420,200,64,VOLT,32)+txt(140,462,'Book now',26,INK)+rect(256,420,200,64,'#0000',32,'stroke="#3b6577" stroke-width="3"')+txt(356,462,'Call us',26,FROST);
   s+=txt(40,556,'4.9',44,FROST,'InterK','start')+txt(122,556,'★★★★★',34,VOLT,'InterB','start')+txt(40,590,'120+ happy customers',22,PERI,'InterB','start');

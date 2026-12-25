@@ -41,3 +41,8 @@ Never delete a post unless sure of its id and type: check media type (video vs i
 
 ## LAYOUT VARIETY (added Dec 23 2026, required)
 Felix does not want every Reel to look the same after the story part. The engine now has 3 designs for each of the pivot words, the phone/business scene and the DEMO call to action (env LV="p,b,c", each 0 to 2). If LV is not set, story.py rotates through combos with engine/layout_counter.txt, so back to back Reels never share a design. Do not set LV to 0,0,0 for new Reels. Commit layout_counter.txt after each run.
+
+## SKITS AND HOLIDAY REELS (added Dec 25 2026)
+engine/story/skit.py + skit.js make multi scene Reels with several talking characters (Santa, elf, reindeer, shop owner, narrator), public domain music and name tags on captions.
+`python3 skit.py NAME out.mp4 0` makes a preview sheet at /tmp/sheet_NAME.jpg, `python3 skit.py NAME out.mp4` renders. Add a skit = one entry in S (skit.py) plus K.<scene> functions (skit.js).
+Christmas skits "merry" and "santa" were posted Dec 25 2026. Do not reuse them and do not make more Christmas Reels after Dec 26. For big days (New Year etc.) make a fresh skit in this style. Dialogue skits are also welcome in the normal rotation.
