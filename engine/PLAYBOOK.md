@@ -46,3 +46,15 @@ Felix does not want every Reel to look the same after the story part. The engine
 engine/story/skit.py + skit.js make multi scene Reels with several talking characters (Santa, elf, reindeer, shop owner, narrator), public domain music and name tags on captions.
 `python3 skit.py NAME out.mp4 0` makes a preview sheet at /tmp/sheet_NAME.jpg, `python3 skit.py NAME out.mp4` renders. Add a skit = one entry in S (skit.py) plus K.<scene> functions (skit.js).
 Christmas skits "merry" and "santa" were posted Dec 25 2026. Do not reuse them and do not make more Christmas Reels after Dec 26. For big days (New Year etc.) make a fresh skit in this style. Dialogue skits are also welcome in the normal rotation.
+
+## CINEMATIC 3D REELS, THE NEW DEFAULT (added Dec 26 2026, OVERRIDES the flat story engine)
+Felix wants every Reel in this quality: realistic 3D sets, proper 3D characters, soft film lighting, real motion. Same strategy: lead magnet story first, then the pitch, then DEMO. Do NOT make new Reels with the old flat engine (engine/story).
+Engine: engine/cinema3d/stories
+* person.js: 3D people. person({skinC, top, leg, hair 'bun' or 'short', male, shirt, apron}). Ada (yellow hoodie, bun) is the main character. G.pose({...}) sets hands, feet, lean, head, look, smile, open (mouth), brow, browIn, lid. G.walk(phase, stride) for walking.
+* set_street.js (rain night, golden hour, or house: 1 for a front door), set_room.js (bedroom, office, restaurant or any room), set_hills.js (countryside crossroads).
+* main.js: one DEF.<name> entry per Reel: pivot words A and B, phone screens a and b, chips, make() builds the set, story(t,T) animates, rest(t,T) is the background for the pitch part. Vary wm (drop, rise, slide, flip), pm (flip, spin, tumble) and cta (1 words, 2 FREE HOMEPAGE DEMO, 3 phone comment) so Reels do not look the same.
+* film.py: S entry holds the voice lines, captions, Felix photo and mood, plus sound effects per story.
+Setup in a fresh session: Kokoro voice as above, then mkdir -p /home/claude/street && cd /home/claude/street && npm init -y && npm i three@0.170.0 esbuild (newer three breaks the font loader), then ln -sfn /home/claude/street/node_modules node_modules inside engine/cinema3d/stories.
+Use: bash build.sh main, then python3 film.py NAME pre (contact sheet at /tmp/pre_NAME.jpg, add seconds for exact moments), fix, then python3 film.py NAME /tmp/out.mp4 (about 20 minutes, resumes if stopped). Render ONE at a time, two at once runs out of memory and gives black frames. After rendering, look at a sheet of the whole video, not just the preview.
+Name files reels/c3d-NAME.mp4. Check HTTP 200, then attach in Buffer with assets [{"video":{"url":...}}].
+Used so far: night, umbrella, keys, gps, sticky, order, hours. Never reuse. New Reels need a new story, and a new set or a clearly different use of a set.
