@@ -72,7 +72,7 @@ DEF.umbrella={A:[['WHAT REALLY',0,.62],['LOSES YOU',0,.82],['CUSTOMERS',0,.95]],
  story(t,T){const A=this.A,s=T.s,fl=s[0]+T.d[0]*.62;const gust=ss(fl-.55,fl,t)*mix(1,.35,ss(fl+.8,fl+2.6,t));this.st.Uw.uW.value=.12+gust*.9;
   const walk=Math.min(t,fl-.1),dz=walk*1.02,st=1-ss(fl-.35,fl,t);const w=A.walk(dz/1.08*6.283,.27*st+.0001);const f=t<fl?0:cl(back((t-fl)/.26),0,1.12)+Math.sin((t-fl)*26)*Math.exp(-(t-fl)*4)*.12;
   const z=6.0+dz;A.position.set(-1.25,0,z);A.rotation.y=.10+.25*ss(fl,fl+.3,t)*ss(s[2]+.5,s[2],t);
-  const strug=ss(fl,fl+.15,t)*ss(s[2]+.2,s[2]-.3,t),end=ss(s[2]-.25,s[2]+.45,t);const j=Math.sin(t*17)*.022*strug,j2=Math.sin(t*11)*.03*strug;
+  const strug=ss(fl,fl+.15,t)*ss(s[2]-.25,s[2]-.65,t),end=ss(s[2]-.70,s[2]-.17,t);const j=Math.sin(t*17)*.022*strug,j2=Math.sin(t*11)*.03*strug;
   const hR=[mix(.17,.30,end)+j,mix(1.22,.93,end)+j2+strug*.10,mix(.27,.16,end)];const hL=st>.05?w.hL:[mix(.10,-.235,end)+j,mix(1.40,.86,end)+j2,mix(.27,.05,end)];
   const o=t<fl?{...w,twist:w.twist*.4,hL:w.hL}:{fL:[-.12-.05*strug,0,.10*strug],fR:[.12+.04*strug,0,-.12*strug],tL:0,tR:0,dy:-.03*strug-.015,twist:j*2,hL};
   A.pose({...o,hR,cR:.98,cL:t<fl?.35:mix(.95,.3,end),nR:[-.6,0,.4],nL:t<fl?null:(end<.5?[.6,0,.4]:null),lean:mix(.05,-.10,strug)+.10*end,shrug:strug*.3-.3*end,head:[mix(mix(.02,-.34,strug),.20,end),mix(0,-.12,strug)+.05*end,.05*end],look:[0,mix(mix(0,.25,strug),-.02,end)],smile:kf(t,[[fl-.05,.75],[fl+.12,-.4],[s[2],-.5],[s[2]+.5,-1]]),open:kf(t,[[fl-.05,.05],[fl+.12,.9],[s[1]+.6,.55],[s[2],.05]]),brow:kf(t,[[fl,.2],[fl+.12,1],[s[2],.6],[s[2]+.5,.3]]),browIn:kf(t,[[fl+.1,0],[s[1],.6],[s[2]+.4,1.1]]),lid:Math.max(blink(t),.26*end),breath:t*3});

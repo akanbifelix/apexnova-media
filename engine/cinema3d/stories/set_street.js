@@ -43,7 +43,7 @@ function shop(X,u,name,col,colS,signBg,signFg,aw,wall){const G=new THREE.Group()
  function house(){const wall=bA,W=7;const dm=paint(0x12433f,.32),wh=paint(0xd9d6cc,.5);
   add(box(7.8,9,.4),wall,-4.15,4.5,-.1);add(box(7.05,9,.4),wall,4.525,4.5,-.1);add(box(1.25,6.2,.4),wall,.375,5.9,-.1);add(box(16.2,.2,.6),stone,0,9.0,-.05);add(box(16.2,.14,.5),stone,0,3.95,0);
   // door
-  const dx=.35;add(box(1.04,2.2,.09),dm,dx,1.40,-.10);for(const[y,h]of[[.72,.55],[1.55,.80],[2.22,.30]])for(const s of[-1,1]){add(box(.36,h,.03),paint(0x0d3431,.3),dx+s*.235,y,-.045);add(box(.30,h-.08,.03),dm,dx+s*.235,y,-.03)}
+  const dx=.35;add(box(1.7,3.0,.05),wh,dx,1.5,-.20);add(box(1.04,2.2,.09),dm,dx,1.40,-.10);for(const[y,h]of[[.72,.55],[1.55,.80],[2.22,.30]])for(const s of[-1,1]){add(box(.36,h,.03),paint(0x0d3431,.3),dx+s*.235,y,-.045);add(box(.30,h-.08,.03),dm,dx+s*.235,y,-.03)}
   const br=mat({color:0xd8a94a,metalness:.9,roughness:.22});add(new THREE.SphereGeometry(.042,20,16),br,dx-.41,1.32,.02);add(new THREE.CylinderGeometry(.034,.034,.014,20),br,dx-.41,1.32,-.04,{r:[Math.PI/2,0,0]});add(new THREE.CylinderGeometry(.018,.018,.02,14),br,dx-.41,1.47,-.045,{r:[Math.PI/2,0,0]});add(box(.24,.055,.02),br,dx,1.10,-.03);
   add(box(.5,.17,.02),mat({map:cv(256,96,(g,w,h)=>{g.fillStyle='#0d3431';g.fillRect(0,0,w,h);g.fillStyle='#e3bb62';g.font='84px Anton';g.textAlign='center';g.fillText('24',w/2,82)}),roughness:.4}),dx,2.62,.13);
   for(const s of[-1,1]){add(box(.20,2.75,.24),wh,dx+s*.66,1.62,.06);add(box(.28,.14,.30),wh,dx+s*.66,.34,.07);add(box(.28,.12,.30),wh,dx+s*.66,2.95,.07)}add(box(1.12,.30,.10),wh,dx,2.65,.05);add(box(1.72,.16,.46),wh,dx,3.08,.14);add(box(1.90,.08,.60),wh,dx,3.19,.18);

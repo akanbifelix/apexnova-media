@@ -146,7 +146,9 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files']);pre=MODE=='pre'
     W,H=(540,960) if pre else (864,1536);pg=b.new_page(viewport={'width':W,'height':H});pg.set_default_timeout(280000);pg.on('pageerror',lambda e:print('E',e));pg.on('console',lambda m:print('C',m.text[:900]) if m.type=='error' else None)
     pg.goto(f'file://{HERE}/main.html?s={NAME}');pg.wait_for_function('window.READY',timeout=170000);pg.evaluate(f'V.resize({W},{H})');TJ=json.dumps(T)
-    grab=lambda t:(pg.evaluate(f'()=>V.frame({t:.4f},{TJ})'),Image.open(io.BytesIO(pg.screenshot(type='jpeg',quality=97))))[1]
+    def ok(t):
+        if pg.evaluate(f"()=>{{V.frame({t:.4f},{TJ});return document.querySelector('canvas').getContext('webgl2').isContextLost()}}"):print('CONTEXT LOST, run again to resume');os._exit(3)
+    grab=lambda t:(ok(t),Image.open(io.BytesIO(pg.screenshot(type='jpeg',quality=97))))[1]
     if pre:
         ts=[float(v) for v in sys.argv[3:]]
         if not ts:
