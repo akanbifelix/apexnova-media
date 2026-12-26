@@ -33,6 +33,7 @@ Setup in a fresh session: `pip install kokoro-onnx soundfile --break-system-pack
 
 ## !!! CURRENT RULES, THESE OVERRIDE EVERYTHING ABOVE (changed Dec 23 2026) !!!
 Felix says carousels are not performing. REELS ONLY from now on. Do NOT build or schedule carousels.
+QUALITY (Dec 26 2026): every new Reel is built with the cinematic 3D engine in engine/cinema3d/stories, NOT engine/story, even if the task prompt names engine/story. See CINEMATIC 3D REELS at the end.
 Cadence: 2 story Reels a day with a voiceover (see VOICEOVER and STORY REELS sections).
 Slots (Lagos, +01:00): 09:00 morning Reel and 17:00 afternoon Reel.
 Keep 10 scheduled posts in Buffer (5 days). Refill when 8 or fewer remain: build new story Reels (new concepts, never reuse), push to GitHub, verify HTTP 200, schedule the next free 09:00 and 17:00 slots, up to 10.
