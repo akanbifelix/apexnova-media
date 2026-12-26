@@ -1,0 +1,4 @@
+npx esbuild main.js --bundle --minify --format=iife --loader:.ttf=binary --outfile=b.js --log-level=error && python3 - <<'P'
+b=open('b.js').read().replace('</script','<\\/script')
+open('street.html','w').write('<!DOCTYPE html><html><head><meta charset="utf-8"><style>@font-face{font-family:Anton;src:url(anton.ttf)}@font-face{font-family:Inter;font-weight:900;src:url(file:///usr/share/fonts/opentype/inter/Inter-Black.otf)}@font-face{font-family:Inter;font-weight:800;src:url(file:///usr/share/fonts/opentype/inter/Inter-ExtraBold.otf)}@font-face{font-family:Inter;font-weight:600;src:url(file:///usr/share/fonts/opentype/inter/Inter-SemiBold.otf)}html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style></head><body><div id="v"></div><script>Promise.all(["40px Anton","900 40px Inter","800 40px Inter","600 40px Inter"].map(f=>document.fonts.load(f))).then(function(){'+b+'})</script></body></html>')
+P
