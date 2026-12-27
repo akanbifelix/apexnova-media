@@ -15,6 +15,9 @@ S={
 'sticky':dict(photo='p3_cut.png',story=[("When your wall is covered in sticky notes,",[["when your wall is covered",0],["in sticky notes,",1]]),("it's not actually the notes,",[["it's not actually",0],["the notes",0]]),("that make you lose track.",[["that make you",0],["lose track",1]])],piv=("What really loses you customers","is too much clutter."),pb=("Too much on the page? They can't find a thing.",[["too much on the page?",0],["they can't find a thing",0]]),fx=("Keep it simple, and clear.",[["keep it",0],["simple and clear",1]]),mood='day'),
 'order':dict(photo='p4_cut.png',story=[("When you ask for a burger,",[["when you ask",0],["for a burger",1]]),("and they bring a salad,",[["and they bring",0],["a salad,",0]]),("you don't blame the food. You lose trust.",[["you don't blame the food",0],["you lose trust",1]])],piv=("Say what you do,","so they get what they expect."),pb=("Site says one thing? They expect another.",[["site says one thing?",0],["they expect another",0]]),fx=("Say what you do, clearly.",[["say what you do",0],["clearly",1]]),mood='warm'),
 'hours':dict(photo='p5_cut.png',story=[("When the website says open till 8,",[["when the website says",0],["open till 8,",1]]),("but the door says closed,",[["but the door says",0],["closed,",1]]),("you don't wait.",[["you don't",0],["wait",0]]),("You go next door.",[["you go",0],["next door",1]])],piv=("Wrong hours, and old details,","cost you customers."),pb=("Wrong hours online? They lose trust.",[["wrong hours online?",0],["they lose trust",0]]),fx=("Keep it up to date.",[["keep it",0],["up to date",1]]),mood='day'),
+'kettle':dict(photo='p2_cut.png',story=[("When the kettle takes forever,",[["when the kettle",0],["takes forever,",1]]),("it's not actually the water,",[["it's not actually",0],["the water",0]]),("that makes you give up.",[["that makes you",0],["give up",1]])],piv=("What really loses you customers","is a slow website."),pb=("A slow site? They won't wait.",[["a slow site?",0],["they won't wait",0]]),fx=("A fast site, keeps them.",[["a fast site",1],["keeps them",0]]),mood='warm'),
+'shelf':dict(photo='p4_cut.png',story=[("When you walk into a shop with empty shelves,",[["when you walk into a shop",0],["with empty shelves,",1]]),("it's not actually the shop,",[["it's not actually",0],["the shop",0]]),("that makes you turn around.",[["that makes you",0],["turn around",1]])],piv=("What really loses you customers","is an empty homepage."),pb=("Nothing to see? They leave.",[["nothing to see?",0],["they leave",0]]),fx=("Show what you offer, up front.",[["show what you offer",1],["up front",0]]),mood='day'),
+'menu':dict(photo='p1_cut.png',story=[("When the menu text is too tiny to read,",[["when the menu text",0],["is too tiny to read,",1]]),("it's not actually the food,",[["it's not actually",0],["the food",0]]),("that makes you walk out.",[["that makes you",0],["walk out",1]])],piv=("Tiny text on a phone","loses you customers."),pb=("Can't read it? They won't order.",[["can't read it?",0],["they won't order",0]]),fx=("Big, clear text, gets orders.",[["big, clear text",1],["gets orders",0]]),mood='warm'),
 }
 NAME=sys.argv[1];MODE=sys.argv[2];C=S[NAME];WK=f'/tmp/r_{NAME}';os.makedirs(WK,exist_ok=True)
 lines=[l[0] for l in C['story']]+[*C['piv'],C['pb'][0],C['fx'][0],CTA]
@@ -129,10 +132,22 @@ def audio(p):
         for k in range(4):knock(s[1]+.5+k*.31,.15)
         y=Y(.5);ky(174.6,s[1]+.9,.07)
         for k in range(5):step(s[3]+k*.40,.08)
-    nA=dict(night=2,umbrella=3,keys=2,gps=2,sticky=3,order=2,hours=2)[NAME];nB=dict(night=2,umbrella=3,keys=2,gps=3,sticky=2,order=3,hours=2)[NAME]
+    if NAME=='kettle':
+        for k in range(int(s[1]/.46)):y=Y(.05);ad(np.sin(2*np.pi*900*y)*np.exp(-y*90),.4+k*.46,.03)
+        mm=int((s[2]-s[0])*sr);ad(band(300,1500,mm)*np.hanning(mm)*np.linspace(.2,1,mm),s[0],.09)
+        for k in range(6):step(s[2]+.7+k*.4,.08)
+    if NAME=='shelf':
+        for k in range(5):step(.1+k*.3,.08)
+        for k in range(2):mm=int(.5*sr);ad(band(500,1800,mm)*np.hanning(mm),s[1]+.3+k*.7,.08)
+        for k in range(6):step(s[2]+.8+k*.4,.08)
+    if NAME=='menu':
+        for k in range(5):step(.1+k*.3,.08)
+        for k in range(3):y=Y(.12);ad(np.sin(2*np.pi*(420+60*k)*y)*np.exp(-y*30),s[1]+.2+k*.45,.05)
+        for k in range(6):step(s[2]+.8+k*.4,.08)
+    nA=dict(kettle=2,shelf=2,menu=2,night=2,umbrella=3,keys=2,gps=2,sticky=3,order=2,hours=2)[NAME];nB=dict(kettle=3,shelf=2,menu=2,night=2,umbrella=3,keys=2,gps=3,sticky=2,order=3,hours=2)[NAME]
     for k in range(nA):thud(st[n]+.25+k*.17,.42)
     for k in range(nB):thud(w2+.25+k*.17,.42)
-    if NAME not in('umbrella','sticky'):
+    if NAME not in('umbrella','sticky','menu'):
         for k in range(3 if NAME in('keys','order') else 2):thud(c3+.37+k*.17,.42)
     else:
         for k in range(4):ad(rg.standard_normal(700)*np.exp(-np.arange(700)/90),c3+.35+k*.17,.16)
