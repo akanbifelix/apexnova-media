@@ -58,4 +58,27 @@ Engine: engine/cinema3d/stories
 Setup in a fresh session: Kokoro voice as above, then mkdir -p /home/claude/street && cd /home/claude/street && npm init -y && npm i three@0.170.0 esbuild (newer three breaks the font loader), then ln -sfn /home/claude/street/node_modules node_modules inside engine/cinema3d/stories.
 Use: bash build.sh main, then python3 film.py NAME pre (contact sheet at /tmp/pre_NAME.jpg, add seconds for exact moments), fix, then python3 film.py NAME /tmp/out.mp4 (about 20 minutes, resumes if stopped). Render ONE at a time, two at once runs out of memory and gives black frames. After rendering, look at a sheet of the whole video, not just the preview.
 Name files reels/c3d-NAME.mp4. Check HTTP 200, then attach in Buffer with assets [{"video":{"url":...}}].
-Used so far: night, umbrella, keys, gps, sticky, order, hours. Never reuse. New Reels need a new story, and a new set or a clearly different use of a set.
+Used so far: night, umbrella, keys, gps, sticky, order, hours, street, kettle, menu, shelf, bell, lift, wobble. Never reuse. New Reels need a new story, and a new set or a clearly different use of a set.
+
+## LIGHT, FACES AND PLACES (added Dec 29 2026, required)
+Felix loves this style and wants characters in the Reels. The Dec 29 batch came out too dark and showed mostly the back of her head, so:
+* Rooms must be bright enough to see her face and the room on a phone in daylight. roomLights now uses exposure 1.9. If a preview looks dim, raise ex for that story before rendering.
+* Her face must be visible for most of the story part. Do not leave the camera behind her for more than one short beat.
+* Change the place, wall colour and time of day from one Reel to the next. Do not put two plain room sets next to each other in the queue: mix in set_street and set_hills.
+* Different people are welcome (person({male, apron, ...})): shop owner, customer, friend. Two characters in one scene is good.
+* c3d-street.mp4 (rainy street, no character) is approved by Felix. Never delete or replace 3D posts already in the queue.
+
+## FACEBOOK COPIES (added Dec 29 2026, required for every new Reel)
+Facebook is posted from Felix's personal profile through his Chrome, and an upload there can be 3.8 MB at most. So for every new Reel also save a small copy:
+ffmpeg -y -i reels/c3d-NAME.mp4 -c:v libx264 -preset medium -b:v 1250k -maxrate 2000k -bufsize 4000k -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart reels/fb/c3d-NAME.mp4
+Check it is under 3.8 MB and push it with the main file.
+
+## FACEBOOK AUTOPILOT (used by the "ApexNova Facebook autopilot" scheduled task)
+Goal: every Instagram Reel in the Buffer queue is also scheduled on Felix's personal Facebook profile (Akanbi Felix) for the same moment. Never touch any Page (JMR EZ Rentals, JMR Stays, Bigler English Coaching belong to clients).
+1. Buffer list_posts (status scheduled, sort dueAt asc) gives NAME (from the video file, drop any -v2), caption and time.
+2. In Chrome open https://www.facebook.com/professional_dashboard/content_calendar/ and see which of those slots already hold a Reel. The calendar runs on London time: Lagos 09:00 shows as 08:00, Lagos 17:00 as 16:00. Skip slots that are filled, so nothing is posted twice.
+3. For each empty slot, soonest first: copy reels/fb/c3d-NAME.mp4 into the session folder, open https://www.facebook.com/reels/create/ in the front tab, wait 7 s, find "video file input (hidden)", file_upload it (origin https://www.facebook.com). Check the profile picture is ApexNova.
+4. Click the caption box, type the caption on one line with no dashes, end with a space, wait 20 s, take a screenshot and check video and caption are both there.
+5. Next, then Schedule (bottom left, NOT Post), set the date (like 29 Dec 2026), Tab, set the time (08:00 or 16:00 London), pick it in the list, Done. Take a screenshot: the bottom left must show the right date and time and the blue button must say Schedule Post. Only then click it. Never click a button that says Post.
+6. Wait 10 to 20 s for "Your post is scheduled". Take fresh screenshots for coordinates, the window height changes (559 or 621).
+7. If Chrome stops answering: read the tabs again, use the front tab, try again up to 3 times. If it still fails or Chrome is not connected, stop and say plainly how many Facebook slots are filled and until which day.

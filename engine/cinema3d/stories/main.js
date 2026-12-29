@@ -168,7 +168,7 @@ DEF.hours={A:[['WRONG HOURS',0,.85],['OLD DETAILS',1,1.0]],B:[['COST YOU',0,.80]
  rest(t,T){this.A.visible=false;const on=t>T.sw+.35;this.st.lights(1,on?1:0);this.sg.visible=!on}};
 // ============================== KETTLE / SHELF / MENU (Dec 27) ==============================
 const BASE=t=>({hL:[-.235,.86,.06],hR:[.235,.86,.06],cL:.35,cR:.5,dL:null,dR:null,nL:null,nR:null,twist:0,tL:0,tR:0,shrug:0,dy:0,lean:.03,brow:0,browIn:0,open:0,smile:.4,head:[0,0,0],look:[0,0],lid:blink(t),breath:t*2.5,fL:[-.095,0,0],fR:[.095,0,0]});
-const roomLights=(o)=>{key(o.k||[1,.82,.60],o.ki||60,[-3.4,3.4,5.2],o.kt||[.2,1.2,.3],{a:.55,p:.6,d:22,r:6});key([.65,.80,1],12,[2.4,2.5,4.4],[0,1.3,.6],{a:.6,sh:false});point(o.pc||[1,.84,.62],2.6,[-.8,2.3,3.9],6);U.rimC.value.set(.60,.62,.62);pFi.uniforms.ex.value=1.02;cam.near=.05;pFi.uniforms.lo.value.set(.95,.99,1.03)};
+const roomLights=(o)=>{key(o.k||[1,.82,.60],o.ki||60,[-3.4,3.4,5.2],o.kt||[.2,1.2,.3],{a:.55,p:.6,d:22,r:6});key([.65,.80,1],12,[2.4,2.5,4.4],[0,1.3,.6],{a:.6,sh:false});point(o.pc||[1,.84,.62],2.6,[-.8,2.3,3.9],6);U.rimC.value.set(.60,.62,.62);pFi.uniforms.ex.value=1.9;cam.near=.05;pFi.uniforms.lo.value.set(.95,.99,1.03)};
 const handsBack=(base,t0,t,T)=>0;
 // ---------- KETTLE: waiting for a slow kettle ----------
 DEF.kettle={A:[['WHAT REALLY',0,.62],['LOSES YOU',0,.82],['CUSTOMERS',0,.95]],B:[['IS A',0,.62],['SLOW',1,1.25],['WEBSITE',1,1.0]],wm:'rise',cta:2,pm:'tumble',chips:['New enquiry','Quick booking','Order placed'],
