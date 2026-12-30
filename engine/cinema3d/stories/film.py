@@ -21,6 +21,8 @@ S={
 'menu':dict(photo='p1_cut.png',story=[("When the menu text is too tiny to read,",[["when the menu text",0],["is too tiny to read,",1]]),("it's not actually the food,",[["it's not actually",0],["the food",0]]),("that makes you walk out.",[["that makes you",0],["walk out",1]])],piv=("Tiny text on a phone","loses you customers."),pb=("Can't read it? They won't order.",[["can't read it?",0],["they won't order",0]]),fx=("Big, clear text, gets orders.",[["big, clear text",1],["gets orders",0]]),mood='warm'),
 'lift':dict(photo='p5_cut.png',story=[("When you press the lift button ten times,",[["when you press",0],["the lift button ten times,",1]]),("it's not actually the button,",[["it's not actually",0],["the button",0]]),("that makes it come faster.",[["that makes it",0],["come faster",1]])],piv=("What really loses you customers","is a button that does nothing."),pb=("Buttons that do nothing? They click away.",[["buttons that do nothing?",0],["they click away",0]]),fx=("Every button works, first time.",[["every button works",1],["first time",0]]),mood='day'),
 'wobble':dict(photo='p2_cut.png',story=[("When the table wobbles,",[["when the table",0],["wobbles,",1]]),("it's not actually the coffee,",[["it's not actually",0],["the coffee",0]]),("that makes you leave.",[["that makes you",0],["leave",1]])],piv=("What really loses you customers","is a site that wobbles."),pb=("Page jumping around? They lose their place.",[["page jumping around?",0],["they lose their place",0]]),fx=("Keep it steady, and solid.",[["keep it steady",1],["and solid",0]]),mood='warm'),
+'pull':dict(photo='p4_cut.png',story=[("When you push a door that says pull,",[["when you push a door",0],["that says pull,",1]]),("it's not actually the door,",[["it's not actually",0],["the door",0]]),("that makes you feel lost.",[["that makes you",0],["feel lost",1]])],piv=("A confusing page","loses you customers."),pb=("Can't see where to tap? They give up.",[["can't see where to tap?",0],["they give up",0]]),fx=("Make the next step obvious.",[["make the next step",0],["obvious",1]]),mood='day'),
+'price':dict(photo='p1_cut.png',story=[("When you can't see a price on anything,",[["when you can't see",0],["a price on anything,",1]]),("it's not actually the products,",[["it's not actually",0],["the products,",0]]),("that makes you walk out.",[["that makes you",0],["walk out",1]])],piv=("Hidden prices","lose you customers."),pb=("No price shown? They won't ask.",[["no price shown?",0],["they won't ask",0]]),fx=("Show the price, up front.",[["show the price",1],["up front",0]]),mood='warm'),
 }
 NAME=sys.argv[1];MODE=sys.argv[2];C=S[NAME];WK=f'/tmp/r_{NAME}';os.makedirs(WK,exist_ok=True)
 lines=[l[0] for l in C['story']]+[*C['piv'],C['pb'][0],C['fx'][0],CTA]
@@ -153,7 +155,15 @@ def audio(p):
     if NAME=='wobble':
         for k in range(int((s[2]+.2)/.30)):knock(.3+k*.30,.045+.05*min(1,k*.30/max(.5,s[1])))
         for k in range(2):mm=int(.5*sr);ad(band(300,1400,mm)*np.hanning(mm),s[2]+.3+k*.6,.07)
-    nA=dict(lift=2,wobble=2,bell=2,kettle=2,shelf=2,menu=2,night=2,umbrella=3,keys=2,gps=2,sticky=3,order=2,hours=2)[NAME];nB=dict(lift=3,wobble=2,bell=2,kettle=3,shelf=2,menu=2,night=2,umbrella=3,keys=2,gps=3,sticky=2,order=3,hours=2)[NAME]
+    if NAME=='pull':
+        for k in range(int((s[2]-.3)/.62)):knock(.7+k*.62,.16 if k%2 else .10)
+        for k in range(5):step(s[2]+.3+k*.35,.06)
+        ky(196,s[2]+.5,.05)
+    if NAME=='price':
+        for k in range(5):step(.1+k*.3,.08)
+        for k in range(2):mm=int(.5*sr);ad(band(500,1800,mm)*np.hanning(mm),s[1]+.3+k*.7,.08)
+        for k in range(6):step(s[2]+.8+k*.4,.08)
+    nA=dict(pull=2,price=2,lift=2,wobble=2,bell=2,kettle=2,shelf=2,menu=2,night=2,umbrella=3,keys=2,gps=2,sticky=3,order=2,hours=2)[NAME];nB=dict(pull=2,price=2,lift=3,wobble=2,bell=2,kettle=3,shelf=2,menu=2,night=2,umbrella=3,keys=2,gps=3,sticky=2,order=3,hours=2)[NAME]
     for k in range(nA):thud(st[n]+.25+k*.17,.42)
     for k in range(nB):thud(w2+.25+k*.17,.42)
     if NAME not in('umbrella','sticky','menu'):
