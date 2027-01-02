@@ -27,6 +27,8 @@ S={
 'form':dict(photo='p2_cut.png',story=[("When a form has twenty questions,",[["when a form has",0],["twenty questions,",1]]),("it's not actually the pen,",[["it's not actually",0],["the pen",0]]),("that makes you give up.",[["that makes you",0],["give up",1]])],piv=("A long form","loses you customers."),pb=("Too many boxes? They close the page.",[["too many boxes?",0],["they close the page",0]]),fx=("Ask for just a name and number.",[["ask for just",0],["name and number",1]]),mood='day'),
 'poster':dict(photo='p3_cut.png',story=[("When the poster in the window is from last year,",[["when the poster in the window",0],["is from last year,",1]]),("it's not actually the shop,",[["it's not actually",0],["the shop",0]]),("that makes you doubt them.",[["that makes you",0],["doubt them",1]])],piv=("An outdated site","loses you customers."),pb=("Old info online? They think you've closed.",[["old info online?",0],["they think you've closed",0]]),fx=("Keep it fresh, and up to date.",[["keep it fresh",1],["and up to date",0]]),mood='day'),
 'manual':dict(photo='p1_cut.png',story=[("When the instruction manual is two hundred pages,",[["when the instruction manual",0],["is two hundred pages,",1]]),("it's not actually the gadget,",[["it's not actually",0],["the gadget",0]]),("that makes you put it down.",[["that makes you",0],["put it down",1]])],piv=("Too much to read","loses you customers."),pb=("Walls of text? They won't read it.",[["walls of text?",0],["they won't read it",0]]),fx=("Keep it short. One clear step.",[["keep it short",1],["one clear step",0]]),mood='warm'),
+'gate':dict(photo='p4_cut.png',story=[("When a path ends at a locked gate,",[["when a path ends",0],["at a locked gate,",1]]),("it's not actually the walk,",[["it's not actually",0],["the walk",0]]),("that makes you turn back.",[["that makes you",0],["turn back",1]])],piv=("A dead end page","loses you customers."),pb=("Link goes nowhere? They leave.",[["link goes nowhere?",0],["they leave",0]]),fx=("Every link leads somewhere.",[["every link",1],["leads somewhere",0]]),mood='day'),
+'number':dict(photo='p2_cut.png',story=[("When the shop has no number on the wall,",[["when the shop has",0],["no number on the wall,",1]]),("it's not actually the street,",[["it's not actually",0],["the street",0]]),("that makes you give up.",[["that makes you",0],["give up",1]])],piv=("Hidden contact details","lose you customers."),pb=("Can't find a number? They won't call.",[["can't find a number?",0],["they won't call",0]]),fx=("Show how to reach you, up front.",[["show how to reach you",1],["up front",0]]),mood='day'),
 }
 NAME=sys.argv[1];MODE=sys.argv[2];C=S[NAME];WK=f'/tmp/r_{NAME}';os.makedirs(WK,exist_ok=True)
 lines=[l[0] for l in C['story']]+[*C['piv'],C['pb'][0],C['fx'][0],CTA]
@@ -181,7 +183,15 @@ def audio(p):
         for k in range(5):step(.1+k*.3,.08)
         for k in range(2):mm=int(.5*sr);ad(band(500,1800,mm)*np.hanning(mm),s[1]+.3+k*.7,.08)
         for k in range(6):step(s[2]+.8+k*.4,.08)
-    nA=dict(poster=2,manual=2,sign=2,form=2,pull=2,price=2,lift=2,wobble=2,bell=2,kettle=2,shelf=2,menu=2,night=2,umbrella=3,keys=2,gps=2,sticky=3,order=2,hours=2)[NAME];nB=dict(poster=2,manual=2,sign=2,form=2,pull=2,price=2,lift=3,wobble=2,bell=2,kettle=3,shelf=2,menu=2,night=2,umbrella=3,keys=2,gps=3,sticky=2,order=3,hours=2)[NAME]
+    if NAME=='gate':
+        for k in range(int((s[0]+.9)/.55)):step(.2+k*.55,.07)
+        for k in range(4):knock(s[1]+.4+k*.22,.14 if k%2 else .20)
+        for k in range(6):step(s[2]+.9+k*.4,.08)
+    if NAME=='number':
+        for k in range(4):step(.1+k*.3,.08)
+        for k in range(2):mm=int(.5*sr);ad(band(500,1800,mm)*np.hanning(mm),s[1]+.3+k*.7,.07)
+        for k in range(6):step(s[2]+.9+k*.4,.08)
+    nA=dict(gate=2,number=2,poster=2,manual=2,sign=2,form=2,pull=2,price=2,lift=2,wobble=2,bell=2,kettle=2,shelf=2,menu=2,night=2,umbrella=3,keys=2,gps=2,sticky=3,order=2,hours=2)[NAME];nB=dict(gate=2,number=2,poster=2,manual=2,sign=2,form=2,pull=2,price=2,lift=3,wobble=2,bell=2,kettle=3,shelf=2,menu=2,night=2,umbrella=3,keys=2,gps=3,sticky=2,order=3,hours=2)[NAME]
     for k in range(nA):thud(st[n]+.25+k*.17,.42)
     for k in range(nB):thud(w2+.25+k*.17,.42)
     if NAME not in('umbrella','sticky','menu'):
